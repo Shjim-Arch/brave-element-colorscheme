@@ -116,7 +116,8 @@ The browser theme cannot recolour web pages, so `element/` brings the same
 shjim-jade colours to Element Web, the Matrix chat app. It works as a small
 local Brave extension or as a Tampermonkey userscript. See
 [`element/README.md`](element/README.md) for install and uninstall steps, and
-[`element/preview.png`](element/preview.png) for a signed-out preview.
+the Element [preview](element/preview.png) and
+[chat mockup](element/chat-mockup.png) for a look at the colours.
 
 ## Licence
 

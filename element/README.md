@@ -12,6 +12,11 @@ Nothing is sent anywhere and no account details are stored.
 
 *Signed-out Element Web welcome page with the shjim-jade theme applied.*
 
+![shjim-jade Element Web chat mockup](chat-mockup.png)
+
+*Illustrative chat-view mockup using the shjim-jade palette (not a live
+Element screenshot).*
+
 ## What you get
 
 | Part | Colour |
