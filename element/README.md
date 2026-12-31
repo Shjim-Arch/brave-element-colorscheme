@@ -8,6 +8,10 @@ It only changes colours on `app.element.io`. Layout and behaviour are untouched,
 and images, avatars, room icons and the Element logo keep their original look.
 Nothing is sent anywhere and no account details are stored.
 
+![shjim-jade Element Web preview](preview.png)
+
+*Signed-out Element Web welcome page with the shjim-jade theme applied.*
+
 ## What you get
 
 | Part | Colour |
