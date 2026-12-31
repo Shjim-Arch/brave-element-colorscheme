@@ -311,6 +311,14 @@ def main():
         print("  FAIL missing light canvas paint")
     else:
         print("  ok - early light canvas paint")
+    if re.search(
+        r'\.mx_AuthPage_modal:has\(\[class\*="_glass_"\]\)\s*\{[^}]*border-radius:\s*var\(--cpd-space-9x\)\s*!important',
+        stripped,
+    ) is None:
+        failures += 1
+        print("  FAIL missing auth modal glass-radius alignment rule")
+    else:
+        print("  ok - auth modal wrapper follows the glass halo radius")
 
     theme_matches = {
         "dark": DARK_BLOCK_RE.search(stripped),

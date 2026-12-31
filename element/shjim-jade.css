@@ -378,6 +378,13 @@ body {
 .mx_AuthPage_modal {
   background-color: #262626 !important;
 }
+/* Element's glass halo inside the welcome card has a 36px outer radius while
+   this wrapper keeps 24px, so the wrapper background peeks out as black or
+   white corner crescents. Match the halo radius when it is present; login
+   and register (no glass halo) keep Element's 24px card. */
+.mx_AuthPage_modal:has([class*="_glass_"]) {
+  border-radius: var(--cpd-space-9x) !important;
+}
 .mx_AuthPage_modal.mx_AuthPage_modal_withBlur .mx_AuthPage_modalContent {
   background-color: rgba(11, 11, 11, .6) !important;
 }
