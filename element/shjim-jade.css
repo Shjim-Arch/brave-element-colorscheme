@@ -1,0 +1,726 @@
+/* shjim-jade for Element Web (app.element.io)
+ *
+ * Palette: shjim-jade (kitty/rofi/tmux/qutebrowser). Derived tones are
+ * palette colours mixed toward #1b1b1b or #c2c2c2 - no new hues.
+ *
+ * Overrides Element Compound tokens for both theme classes, custom-theme
+ * variables, and hardcoded dark-theme colours. Load via manifest.json
+ * (content-script extension) or shjim-jade.user.js (Tampermonkey); edit this
+ * file, then run build.py.
+ */
+
+/* paint canvas before Element loads */
+html,
+body {
+  color-scheme: dark !important;
+  background-color: #1b1b1b !important;
+  scrollbar-color: #323232 #1b1b1b;
+}
+
+html,
+body,
+body.cpd-theme-dark,
+body.cpd-theme-light,
+[class*="cpd-theme"] {
+  /* neutral ramp */
+  --cpd-color-theme-bg: #1b1b1b !important;
+  --cpd-color-gray-100: #1b1b1b !important;
+  --cpd-color-gray-200: #202020 !important;
+  --cpd-color-gray-300: #262626 !important;
+  --cpd-color-gray-400: #323232 !important;
+  --cpd-color-gray-500: #3a424a !important;
+  --cpd-color-gray-600: #454f59 !important;
+  --cpd-color-gray-700: #4b5560 !important;
+  --cpd-color-gray-800: #536e88 !important;
+  --cpd-color-gray-900: #8e98a4 !important;
+  --cpd-color-gray-1000: #99a2ac !important;
+  --cpd-color-gray-1100: #a4acb5 !important;
+  --cpd-color-gray-1200: #b3b7bc !important;
+  --cpd-color-gray-1300: #bcbdbf !important;
+  --cpd-color-gray-1400: #c2c2c2 !important;
+
+  /* accent ramp */
+  --cpd-color-green-100: #1b251e !important;
+  --cpd-color-green-200: #1f2d23 !important;
+  --cpd-color-green-300: #263a2d !important;
+  --cpd-color-green-400: #2d4a35 !important;
+  --cpd-color-green-500: #355a3e !important;
+  --cpd-color-green-600: #3d6d48 !important;
+  --cpd-color-green-700: #4a8557 !important;
+  --cpd-color-green-800: #5fa56f !important;
+  --cpd-color-green-900: #7fd88f !important;
+  --cpd-color-green-1000: #93e3a1 !important;
+  --cpd-color-green-1100: #a8eeb4 !important;
+  --cpd-color-green-1200: #c4f2cc !important;
+  --cpd-color-green-1300: #d6f5db !important;
+  --cpd-color-green-1400: #e6f9e9 !important;
+
+  /* red ramp */
+  --cpd-color-red-100: #2a1817 !important;
+  --cpd-color-red-200: #3a1d1b !important;
+  --cpd-color-red-300: #4a2220 !important;
+  --cpd-color-red-400: #5c2926 !important;
+  --cpd-color-red-500: #7a3531 !important;
+  --cpd-color-red-600: #993f39 !important;
+  --cpd-color-red-700: #b8463d !important;
+  --cpd-color-red-800: #c94a40 !important;
+  --cpd-color-red-900: #da4839 !important;
+  --cpd-color-red-1000: #e25b4d !important;
+  --cpd-color-red-1100: #ff7b6a !important;
+  --cpd-color-red-1200: #ff9d90 !important;
+  --cpd-color-red-1300: #ffc4bc !important;
+  --cpd-color-red-1400: #ffe0dc !important;
+
+  /* warning ramp */
+  --cpd-color-orange-100: #2a2416 !important;
+  --cpd-color-orange-200: #332b18 !important;
+  --cpd-color-orange-300: #40331a !important;
+  --cpd-color-orange-400: #4f3d1c !important;
+  --cpd-color-orange-500: #644b20 !important;
+  --cpd-color-orange-600: #7a5a25 !important;
+  --cpd-color-orange-700: #93702d !important;
+  --cpd-color-orange-800: #b38a38 !important;
+  --cpd-color-orange-900: #dbba55 !important;
+  --cpd-color-orange-1000: #e4c76a !important;
+  --cpd-color-orange-1100: #eed481 !important;
+  --cpd-color-orange-1200: #f6e3a4 !important;
+  --cpd-color-orange-1300: #faefc8 !important;
+  --cpd-color-orange-1400: #fdf7df !important;
+
+  --cpd-color-yellow-100: #2a2416 !important;
+  --cpd-color-yellow-200: #332b18 !important;
+  --cpd-color-yellow-300: #40331a !important;
+  --cpd-color-yellow-400: #4f3d1c !important;
+  --cpd-color-yellow-500: #644b20 !important;
+  --cpd-color-yellow-600: #7a5a25 !important;
+  --cpd-color-yellow-700: #93702d !important;
+  --cpd-color-yellow-800: #b38a38 !important;
+  --cpd-color-yellow-900: #dbba55 !important;
+  --cpd-color-yellow-1000: #e4c76a !important;
+  --cpd-color-yellow-1100: #eed481 !important;
+  --cpd-color-yellow-1200: #f6e3a4 !important;
+  --cpd-color-yellow-1300: #faefc8 !important;
+  --cpd-color-yellow-1400: #fdf7df !important;
+
+  /* blue ramp */
+  --cpd-color-blue-100: #1b2229 !important;
+  --cpd-color-blue-200: #1f2c38 !important;
+  --cpd-color-blue-300: #273b4c !important;
+  --cpd-color-blue-400: #2f4d64 !important;
+  --cpd-color-blue-500: #3e6280 !important;
+  --cpd-color-blue-600: #4c7696 !important;
+  --cpd-color-blue-700: #536e88 !important;
+  --cpd-color-blue-800: #6e92ad !important;
+  --cpd-color-blue-900: #9fcef0 !important;
+  --cpd-color-blue-1000: #b0d8f4 !important;
+  --cpd-color-blue-1100: #9fcef0 !important;
+  --cpd-color-blue-1200: #c3e0f6 !important;
+  --cpd-color-blue-1300: #d7e9f8 !important;
+  --cpd-color-blue-1400: #e8f3fb !important;
+
+  /* alpha overlays */
+  --cpd-color-alpha-gray-100: rgba(194, 194, 194, .02) !important;
+  --cpd-color-alpha-gray-200: rgba(194, 194, 194, .04) !important;
+  --cpd-color-alpha-gray-300: rgba(194, 194, 194, .06) !important;
+  --cpd-color-alpha-gray-400: rgba(194, 194, 194, .10) !important;
+  --cpd-color-alpha-gray-500: rgba(194, 194, 194, .15) !important;
+  --cpd-color-alpha-gray-600: rgba(194, 194, 194, .20) !important;
+  --cpd-color-alpha-gray-700: rgba(194, 194, 194, .27) !important;
+  --cpd-color-alpha-gray-800: rgba(194, 194, 194, .41) !important;
+  --cpd-color-alpha-gray-900: rgba(194, 194, 194, .54) !important;
+  --cpd-color-alpha-gray-1000: rgba(194, 194, 194, .61) !important;
+  --cpd-color-alpha-gray-1100: rgba(194, 194, 194, .68) !important;
+  --cpd-color-alpha-gray-1200: rgba(194, 194, 194, .79) !important;
+  --cpd-color-alpha-gray-1300: rgba(194, 194, 194, .89) !important;
+  --cpd-color-alpha-gray-1400: rgba(194, 194, 194, .95) !important;
+
+  --cpd-color-alpha-green-100: rgba(127, 216, 143, .08) !important;
+  --cpd-color-alpha-green-200: rgba(127, 216, 143, .10) !important;
+  --cpd-color-alpha-green-300: rgba(127, 216, 143, .16) !important;
+  --cpd-color-alpha-green-400: rgba(127, 216, 143, .20) !important;
+  --cpd-color-alpha-green-500: rgba(127, 216, 143, .24) !important;
+  --cpd-color-alpha-green-600: rgba(127, 216, 143, .32) !important;
+  --cpd-color-alpha-green-700: rgba(127, 216, 143, .42) !important;
+  --cpd-color-alpha-green-800: rgba(127, 216, 143, .52) !important;
+  --cpd-color-alpha-green-900: rgba(127, 216, 143, .65) !important;
+  --cpd-color-alpha-green-1000: rgba(127, 216, 143, .72) !important;
+  --cpd-color-alpha-green-1100: rgba(127, 216, 143, .80) !important;
+  --cpd-color-alpha-green-1200: rgba(127, 216, 143, .86) !important;
+  --cpd-color-alpha-green-1300: rgba(127, 216, 143, .93) !important;
+  --cpd-color-alpha-green-1400: rgba(127, 216, 143, .97) !important;
+
+  /* text */
+  --cpd-color-text-primary: #c2c2c2 !important;
+  --cpd-color-text-secondary: #8e98a4 !important;
+  --cpd-color-text-disabled: #536e88 !important;
+  --cpd-color-text-action-primary: #c2c2c2 !important;
+  --cpd-color-text-action-accent: #7fd88f !important;
+  --cpd-color-text-action-success: #7fd88f !important;
+  --cpd-color-text-link-external: #9fcef0 !important;
+  --cpd-color-text-critical-primary: #ff7b6a !important;
+  --cpd-color-text-success-primary: #7fd88f !important;
+  --cpd-color-text-info-primary: #9fcef0 !important;
+  --cpd-color-text-on-solid-primary: #0b0b0b !important;
+  --cpd-color-text-badge-accent: #b3f4f3 !important;
+  --cpd-color-text-badge-info: #9fcef0 !important;
+  --cpd-color-text-warning-primary: #dbba55 !important;
+  --cpd-color-text-decorative-1: #7fd88f !important;
+  --cpd-color-text-decorative-2: #b3f4f3 !important;
+  --cpd-color-text-decorative-3: #ff7b6a !important;
+  --cpd-color-text-decorative-4: #cfcfff !important;
+  --cpd-color-text-decorative-5: #dbba55 !important;
+  --cpd-color-text-decorative-6: #9fcef0 !important;
+
+  /* backgrounds */
+  --cpd-color-bg-subtle-primary: #323232 !important;
+  --cpd-color-bg-subtle-secondary: #262626 !important;
+  --cpd-color-bg-subtle-tertiary: #1b1b1b !important;
+  --cpd-color-bg-canvas-default: #1b1b1b !important;
+  --cpd-color-bg-canvas-disabled: #202020 !important;
+  --cpd-color-bg-action-primary-rest: #7fd88f !important;
+  --cpd-color-bg-action-primary-hovered: #93e3a1 !important;
+  --cpd-color-bg-action-primary-pressed: #6cc47f !important;
+  --cpd-color-bg-action-primary-disabled: #3e464e !important;
+  --cpd-color-bg-action-secondary-rest: #1b1b1b !important;
+  --cpd-color-bg-action-secondary-hovered: rgba(194, 194, 194, .04) !important;
+  --cpd-color-bg-action-secondary-pressed: rgba(194, 194, 194, .06) !important;
+  --cpd-color-bg-action-tertiary-rest: #1b1b1b !important;
+  --cpd-color-bg-action-tertiary-hovered: #262626 !important;
+  --cpd-color-bg-action-tertiary-selected: #323232 !important;
+  --cpd-color-bg-critical-primary: #da4839 !important;
+  --cpd-color-bg-critical-hovered: #e25b4d !important;
+  --cpd-color-bg-critical-subtle: #3a1d1b !important;
+  --cpd-color-bg-critical-subtle-hovered: #4a2220 !important;
+  --cpd-color-bg-success-subtle: #1f2d23 !important;
+  --cpd-color-bg-success-rest: #7fd88f !important;
+  --cpd-color-bg-success-hovered: #93e3a1 !important;
+  --cpd-color-bg-success-pressed: #6cc47f !important;
+  --cpd-color-bg-info-subtle: #1f2c38 !important;
+  --cpd-color-bg-decorative-1: #263a2d !important;
+  --cpd-color-bg-decorative-2: #203535 !important;
+  --cpd-color-bg-decorative-3: #3a1d1b !important;
+  --cpd-color-bg-decorative-4: #2c2c3d !important;
+  --cpd-color-bg-decorative-5: #332b18 !important;
+  --cpd-color-bg-decorative-6: #1f2c38 !important;
+  --cpd-color-bg-accent-rest: #7fd88f !important;
+  --cpd-color-bg-accent-hovered: #93e3a1 !important;
+  --cpd-color-bg-accent-pressed: #6cc47f !important;
+  --cpd-color-bg-accent-selected: rgba(127, 216, 143, .16) !important;
+  --cpd-color-bg-accent-subtle: #1f2d23 !important;
+  --cpd-color-bg-badge-accent: #2d4a35 !important;
+  --cpd-color-bg-badge-info: #2f4d64 !important;
+  --cpd-color-bg-badge-default: #1b1b1b !important;
+  --cpd-color-bg-badge-primary: #c2c2c2 !important;
+  --cpd-color-bg-badge-secondary: #262626 !important;
+  --cpd-color-bg-badge-critical: #4a2220 !important;
+
+  /* borders */
+  --cpd-color-border-disabled: #323232 !important;
+  --cpd-color-border-focused: #7fd88f !important;
+  --cpd-color-border-interactive-primary: #536e88 !important;
+  --cpd-color-border-interactive-secondary: #454f59 !important;
+  --cpd-color-border-interactive-hovered: #c2c2c2 !important;
+  --cpd-color-border-interactive-pressed: #c2c2c2 !important;
+  --cpd-color-border-critical-primary: #da4839 !important;
+  --cpd-color-border-critical-hovered: #ff7b6a !important;
+  --cpd-color-border-critical-subtle: #7a3531 !important;
+  --cpd-color-border-success-subtle: #355a3e !important;
+  --cpd-color-border-success-primary: #7fd88f !important;
+  --cpd-color-border-info-subtle: #536e88 !important;
+  --cpd-color-border-accent-subtle: #4a8557 !important;
+  --cpd-color-border-accent-primary: #7fd88f !important;
+
+  /* icons */
+  --cpd-color-icon-primary: #c2c2c2 !important;
+  --cpd-color-icon-secondary: #8e98a4 !important;
+  --cpd-color-icon-tertiary: #536e88 !important;
+  --cpd-color-icon-quaternary: #4b5560 !important;
+  --cpd-color-icon-disabled: #4b5560 !important;
+  --cpd-color-icon-accent-tertiary: #5fa56f !important;
+  --cpd-color-icon-accent-primary: #7fd88f !important;
+  --cpd-color-icon-critical-primary: #ff7b6a !important;
+  --cpd-color-icon-success-primary: #7fd88f !important;
+  --cpd-color-icon-info-primary: #9fcef0 !important;
+  --cpd-color-icon-on-solid-primary: #0b0b0b !important;
+  --cpd-color-icon-warning-primary: #dbba55 !important;
+
+  /* separators and gradients */
+  --cpd-color-separator-primary: #323232 !important;
+  --cpd-color-separator-secondary: #262626 !important;
+  --cpd-color-gradient-info-stop1: #1f2c38 !important;
+  --cpd-color-gradient-info-stop2: #1b1b1b !important;
+  --cpd-color-gradient-critical-stop1: #3a1d1b !important;
+  --cpd-color-gradient-critical-stop2: #1b1b1b !important;
+
+  /* Element custom-theme variables */
+  --timeline-background-color: #1b1b1b !important;
+  --timeline-background-color-50pct: rgba(27, 27, 27, .5) !important;
+  --timeline-highlights-color: #262626 !important;
+  --timeline-text-color: #c2c2c2 !important;
+  --timeline-text-color-50pct: rgba(194, 194, 194, .5) !important;
+  --timeline-text-secondary-color: #8e98a4 !important;
+  --roomlist-background-color: #202020 !important;
+  --roomlist-highlights-color: #262626 !important;
+  --roomlist-separator-color: #323232 !important;
+  --sidebar-color: #1b1b1b !important;
+  --sidebar-color-50pct: rgba(27, 27, 27, .5) !important;
+  --system: #262626 !important;
+  --panels: #262626 !important;
+  --links: #9fcef0 !important;
+  --alert: #ff7b6a !important;
+  --accent-color: #7fd88f !important;
+  --focus-bg-color: #323232 !important;
+  --menu-selected-color: #323232 !important;
+  --primary-content: #c2c2c2 !important;
+  --secondary-content: #c2c2c2 !important;
+  --tertiary-content: #8e98a4 !important;
+  --quaternary-content: #536e88 !important;
+  --quinary-content: #536e88 !important;
+  --other-user-pill-bg-color: #7fd88f !important;
+  --facepile-background: #262626 !important;
+  --eventbubble-self-bg: #263a2d !important;
+  --eventbubble-others-bg: #262626 !important;
+  --eventbubble-bg-hover: #323232 !important;
+}
+
+body {
+  color: #c2c2c2 !important;
+}
+
+/* accent constants read from hidden divs */
+#mx_theme_accentColor {
+  color: #7fd88f !important;
+}
+#mx_theme_secondaryAccentColor {
+  color: #c2c2c2 !important;
+}
+
+/* bubbles and search highlight hardcoded on .mx_EventTile */
+.mx_EventTile {
+  --event-tile-state-highlight-background: #332b18 !important;
+  --event-tile-state-hover-background: #262626 !important;
+  --event-tile-state-selected-background: #323232 !important;
+  --event-tile-bubble-hover-background: #323232 !important;
+  --event-tile-bubble-other-background: #262626 !important;
+  --event-tile-bubble-self-background: #263a2d !important;
+}
+
+/* selection, focus ring, scrollbars */
+::selection {
+  background-color: #7fd88f !important;
+  color: #0b0b0b !important;
+}
+
+:focus-visible {
+  outline-color: #7fd88f !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #323232 !important;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: #536e88 !important;
+}
+
+/* hardcoded Element overrides */
+.text-primary {
+  color: #c2c2c2 !important;
+}
+.text-secondary,
+.text-muted {
+  color: #8e98a4 !important;
+}
+.text-success,
+.mx_Verified {
+  color: #7fd88f !important;
+}
+.text-error,
+.error {
+  color: #ff7b6a !important;
+}
+.text-warning,
+.warning {
+  color: #dbba55 !important;
+}
+.mx_Untrusted {
+  color: #ff7b6a !important;
+}
+
+.mx_Dialog {
+  color: #c2c2c2 !important;
+}
+.mx_Dialog_background {
+  background-color: rgba(11, 11, 11, .72) !important;
+}
+.mx_Dialog_lightbox .mx_Dialog_background {
+  background-color: #0b0b0b !important;
+}
+.mx_Dialog .markdown-body code,
+.mx_Dialog .markdown-body pre {
+  background-color: #262626 !important;
+}
+.mx_Dialog .mx_textinput,
+.mx_Dialog input[type="search"],
+.mx_Dialog input[type="text"],
+.mx_Dialog input[type="email"],
+.mx_Dialog input[type="password"] {
+  border-color: #323232 !important;
+  color: #c2c2c2 !important;
+}
+.mx_SetEmailDialog_email_input {
+  border-color: #323232 !important;
+  color: #c2c2c2 !important;
+}
+
+.mx_AuthPage {
+  background-color: #1b1b1b !important;
+}
+.mx_AuthPage_modal {
+  background-color: #262626 !important;
+}
+.mx_AuthPage_modal.mx_AuthPage_modal_withBlur .mx_AuthPage_modalContent {
+  background-color: rgba(11, 11, 11, .6) !important;
+}
+.mx_AuthFooter a:hover,
+.mx_AuthFooter a:link,
+.mx_AuthFooter a:visited {
+  color: #8e98a4 !important;
+}
+.mx_AuthFooter {
+  background: linear-gradient(transparent, rgba(11, 11, 11, .8)) !important;
+}
+.mx_LoginSplashView_syncError {
+  background-color: #da4839 !important;
+  color: #0b0b0b !important;
+}
+.mx_Login_error.mx_Login_serverErrorNonFatal {
+  color: #dbba55 !important;
+}
+
+.mx_LeftPanelLiveShareWarning {
+  color: #0b0b0b !important;
+}
+.mx_LeftPanelLiveShareWarning__error {
+  background-color: #da4839 !important;
+  color: #0b0b0b !important;
+}
+.mx_ShareType_badge,
+.mx_ShareType_option-icon.Pin,
+.mx_AutocompleteInput_editor_selection_pill,
+.mx_EventTile_searchHighlight,
+.mx_EventTile_searchHighlight a,
+.mx_AnalyticsToast .mx_AccessibleButton_kind_danger_outline,
+.mx_AnalyticsToast .mx_AccessibleButton_kind_primary {
+  color: #0b0b0b !important;
+}
+.mx_EventTile_searchHighlight,
+.mx_EventTile_searchHighlight a {
+  background-color: #7fd88f !important;
+}
+.mx_StyledLiveBeaconIcon {
+  background-color: #7fd88f !important;
+  border-color: #7fd88f !important;
+  color: #0b0b0b !important;
+}
+.mx_AnalyticsLearnMoreDialog .mx_AnalyticsLearnMore_bullets li svg {
+  color: #7fd88f !important;
+}
+
+.mx_NonUrgentToastContainer .mx_NonUrgentToastContainer_toast,
+.mx_LegacyCallView .mx_LegacyCallView_toast {
+  background-color: #262626 !important;
+  color: #c2c2c2 !important;
+}
+
+.mx_HomePage_default h2 {
+  color: #8e98a4 !important;
+}
+.mx_HomePage_default .mx_HomePage_default_buttons .mx_AccessibleButton svg {
+  color: #7fd88f !important;
+}
+
+.mx_SpaceRoomView_landing .mx_SpaceHierarchy_list li.mx_SpaceHierarchy_roomTileWrapper .mx_SpaceHierarchy_roomTile:focus-within,
+.mx_SpaceRoomView_landing .mx_SpaceHierarchy_list li.mx_SpaceHierarchy_roomTileWrapper .mx_SpaceHierarchy_roomTile:hover,
+.mx_ForwardDialog > .mx_ForwardList .mx_ForwardList_results .mx_ForwardList_entry.mx_ForwardList_entry_active,
+.mx_ForwardDialog > .mx_ForwardList .mx_ForwardList_results .mx_ForwardList_entry:hover {
+  background-color: rgba(50, 50, 50, .82) !important;
+}
+.mx_SpaceRoomView_landing .mx_SpaceHierarchy_roomTile:before,
+.mx_SpaceRoomView_landing .mx_SpaceHierarchy_subspace_children:before {
+  background-color: rgba(50, 50, 50, .82) !important;
+}
+.mx_SpaceRoomView_landing > hr {
+  background-color: rgba(83, 110, 136, .35) !important;
+}
+
+.mx_Dropdown_menu {
+  background-color: #262626 !important;
+  border-color: #323232 !important;
+}
+.mx_Dropdown_menu .mx_Dropdown_option_highlight,
+.mx_ContextualMenu_wrapper.mx_GenericDropdownMenu_wrapper .mx_GenericDropdownMenu_Option.mx_GenericDropdownMenu_Option--item:hover,
+.mx_Autocomplete_Completion.selected,
+.mx_Autocomplete_Completion:hover,
+.mx_ReadReceiptGroup_popup .mx_AutoHideScrollbar .mx_ReadReceiptGroup_person:hover {
+  background-color: #323232 !important;
+}
+
+.mx_MessageComposer_input pre,
+.mx_SettingsFlag_microcopy code,
+.mx_SettingsFlag_microcopy pre {
+  background-color: #262626 !important;
+}
+.mx_SyntaxHighlight {
+  color: #c2c2c2 !important;
+}
+.mx_ImageView_button_close {
+  background-color: #262626 !important;
+}
+
+/* presence dots */
+.mx_DecoratedRoomAvatar .mx_DecoratedRoomAvatar_icon_offline:before,
+.mx_ExtraTile .mx_DecoratedRoomAvatar_icon_offline:before {
+  background-color: #536e88 !important;
+}
+.mx_DecoratedRoomAvatar .mx_DecoratedRoomAvatar_icon_away:before,
+.mx_ExtraTile .mx_DecoratedRoomAvatar_icon_away:before {
+  background-color: #dbba55 !important;
+}
+
+/* edit-history diff */
+.mx_MessageEditHistoryDialog_edits .mx_EditHistoryMessage_deletion {
+  background-color: #3a1d1b !important;
+  color: #ff7b6a !important;
+}
+.mx_MessageEditHistoryDialog_edits .mx_EditHistoryMessage_insertion {
+  background-color: #1f2d23 !important;
+  color: #7fd88f !important;
+}
+
+/* markdown, tables, code blocks */
+.markdown-body {
+  background-color: transparent !important;
+  color: #c2c2c2 !important;
+}
+.markdown-body a {
+  color: #9fcef0 !important;
+}
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
+  color: #c2c2c2 !important;
+  border-bottom-color: #323232 !important;
+}
+.markdown-body h6 {
+  color: #8e98a4 !important;
+}
+.markdown-body hr {
+  background-color: #323232 !important;
+}
+.markdown-body blockquote {
+  border-left-color: #536e88 !important;
+  color: #8e98a4 !important;
+}
+.markdown-body table tr {
+  background-color: #1b1b1b !important;
+  border-top-color: #323232 !important;
+}
+.markdown-body table tr:nth-child(2n) {
+  background-color: #262626 !important;
+}
+.markdown-body table td,
+.markdown-body table th {
+  border-color: #323232 !important;
+}
+.markdown-body code,
+.markdown-body tt {
+  background-color: rgba(194, 194, 194, .12) !important;
+}
+.markdown-body .highlight pre,
+.markdown-body pre {
+  background-color: #262626 !important;
+  color: #c2c2c2 !important;
+}
+.markdown-body kbd {
+  background-color: #262626 !important;
+  border-color: #323232 !important;
+  color: #c2c2c2 !important;
+}
+.markdown-body mark {
+  background-color: #332b18 !important;
+  color: #fefdbc !important;
+}
+.markdown-body .absent {
+  color: #ff7b6a !important;
+}
+.markdown-body .footnotes {
+  border-top-color: #323232 !important;
+  color: #8e98a4 !important;
+}
+.markdown-body .footnotes li:target {
+  color: #c2c2c2 !important;
+}
+.markdown-body .pl-c,
+.markdown-body .pl-ba {
+  color: #536e88 !important;
+}
+.markdown-body .pl-c1,
+.markdown-body .pl-s .pl-v {
+  color: #dbba55 !important;
+}
+.markdown-body .pl-e,
+.markdown-body .pl-en,
+.markdown-body .pl-mdr {
+  color: #b3f4f3 !important;
+}
+.markdown-body .pl-ent,
+.markdown-body .pl-sr .pl-cce {
+  color: #7fd88f !important;
+}
+.markdown-body .pl-k {
+  color: #cfcfff !important;
+}
+.markdown-body .pl-pds,
+.markdown-body .pl-s,
+.markdown-body .pl-s .pl-pse .pl-s1,
+.markdown-body .pl-sr,
+.markdown-body .pl-sr .pl-sre,
+.markdown-body .pl-sr .pl-sra,
+.markdown-body .pl-corl {
+  color: #7fd88f !important;
+}
+.markdown-body .pl-smw,
+.markdown-body .pl-v {
+  color: #536e88 !important;
+}
+.markdown-body .pl-bu {
+  color: #ff7b6a !important;
+}
+.markdown-body .pl-ml {
+  color: #fefdbc !important;
+}
+.markdown-body .pl-mh,
+.markdown-body .pl-mh .pl-en,
+.markdown-body .pl-ms {
+  color: #9fcef0 !important;
+}
+.markdown-body .pl-mi,
+.markdown-body .pl-mb {
+  color: #c2c2c2 !important;
+}
+.markdown-body .pl-sg {
+  color: #323232 !important;
+}
+.markdown-body .pl-md {
+  background-color: #3a1d1b !important;
+  color: #ffc4bc !important;
+}
+.markdown-body .pl-mi1 {
+  background-color: #1f2d23 !important;
+  color: #7fd88f !important;
+}
+.markdown-body .pl-mc {
+  background-color: #332b18 !important;
+  color: #fefdbc !important;
+}
+.markdown-body .pl-mi2 {
+  background-color: #2f4d64 !important;
+  color: #c2c2c2 !important;
+}
+.markdown-body .markdown-alert {
+  border-left-color: #536e88 !important;
+}
+.markdown-body .markdown-alert.markdown-alert-note {
+  border-left-color: #9fcef0 !important;
+}
+.markdown-body .markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: #9fcef0 !important;
+}
+.markdown-body .markdown-alert.markdown-alert-important {
+  border-left-color: #cfcfff !important;
+}
+.markdown-body .markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: #cfcfff !important;
+}
+.markdown-body .markdown-alert.markdown-alert-warning {
+  border-left-color: #dbba55 !important;
+}
+.markdown-body .markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: #dbba55 !important;
+}
+.markdown-body .markdown-alert.markdown-alert-tip {
+  border-left-color: #7fd88f !important;
+}
+.markdown-body .markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: #7fd88f !important;
+}
+.markdown-body .markdown-alert.markdown-alert-caution {
+  border-left-color: #da4839 !important;
+}
+.markdown-body .markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: #ff7b6a !important;
+}
+
+/* syntax highlighting */
+.hljs {
+  background-color: #262626 !important;
+  color: #c2c2c2 !important;
+}
+.hljs-comment,
+.hljs-quote {
+  color: #536e88 !important;
+}
+.hljs-doctag,
+.hljs-formula,
+.hljs-keyword {
+  color: #cfcfff !important;
+}
+.hljs-deletion,
+.hljs-name,
+.hljs-section,
+.hljs-selector-tag,
+.hljs-subst {
+  color: #ff7b6a !important;
+}
+.hljs-literal {
+  color: #b3f4f3 !important;
+}
+.hljs-addition,
+.hljs-attribute,
+.hljs-meta .hljs-string,
+.hljs-regexp,
+.hljs-string {
+  color: #7fd88f !important;
+}
+.hljs-attr,
+.hljs-number,
+.hljs-selector-attr,
+.hljs-selector-class,
+.hljs-selector-pseudo,
+.hljs-template-variable,
+.hljs-type,
+.hljs-variable {
+  color: #dbba55 !important;
+}
+.hljs-bullet,
+.hljs-link,
+.hljs-meta,
+.hljs-selector-id,
+.hljs-symbol,
+.hljs-title {
+  color: #9fcef0 !important;
+}
+.hljs-built_in,
+.hljs-class .hljs-title,
+.hljs-title.class_ {
+  color: #fefdbc !important;
+}
+.hljs-addition {
+  background-color: #1f2d23 !important;
+}
+.hljs-deletion {
+  background-color: #3a1d1b !important;
+}

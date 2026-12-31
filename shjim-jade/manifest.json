@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "shjim-jade",
+  "version": "1.0",
+  "description": "shjim-jade palette for Brave Origin / Chromium: jade #7fd88f on #1b1b1b.",
+  "theme": {
+    "colors": {
+      "frame": [27, 27, 27],
+      "frame_inactive": [27, 27, 27],
+      "toolbar": [27, 27, 27],
+      "toolbar_text": [194, 194, 194],
+      "toolbar_button_icon": [194, 194, 194],
+      "tab_text": [127, 216, 143],
+      "tab_background_text": [83, 110, 136],
+      "tab_background_text_inactive": [83, 110, 136],
+      "background_tab": [27, 27, 27],
+      "background_tab_inactive": [27, 27, 27],
+      "bookmark_text": [194, 194, 194],
+      "button_background": [38, 38, 38],
+      "omnibox_background": [38, 38, 38],
+      "omnibox_text": [194, 194, 194],
+      "ntp_background": [27, 27, 27],
+      "ntp_text": [194, 194, 194],
+      "ntp_link": [127, 216, 143],
+      "ntp_header": [38, 38, 38]
+    }
+  }
+}
