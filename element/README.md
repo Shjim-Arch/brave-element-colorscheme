@@ -67,7 +67,6 @@ Element screenshot).*
 - `shjim-jade.user.js` — the same theme for Tampermonkey (generated)
 - `build.py` — rebuilds the Tampermonkey file after editing the CSS
 - `check.py` — checks the files for mistakes
-- `NOTES.md` — technical details and testing notes
 
 ## Before you install
 
@@ -155,8 +154,7 @@ python3 check.py
 
 ## Notes
 
-Tested with Brave Origin Nightly 160.1.104.30 on 2026-12-31. See `NOTES.md`
-for how it works under the hood, verification details and known limits.
+Tested with Brave Origin Nightly 160.1.104.30 on 2026-12-31.
 
 ## Licence
 
