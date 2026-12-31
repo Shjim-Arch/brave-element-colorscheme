@@ -1,8 +1,8 @@
-# shjim-jade for Element Web
+# shjim-jade for Element Web (Matrix)
 
-A dark green theme for [Element Web](https://app.element.io) that matches the
-rest of the shjim-jade desktop: charcoal background, soft grey text, and jade
-green buttons and highlights.
+A dark green theme for [Element Web](https://app.element.io), the Matrix chat
+app, that matches the rest of the shjim-jade desktop: charcoal background, soft
+grey text, and jade green buttons and highlights.
 
 It only changes colours on `app.element.io`. Layout and behaviour are untouched,
 and images, avatars, room icons and the Element logo keep their original look.

@@ -113,9 +113,9 @@ the flags file is the working install path that was tested here.
 ## Element Web (app.element.io)
 
 The browser theme cannot recolour web pages, so `element/` brings the same
-shjim-jade colours to Element Web. It works as a small local Brave extension or
-as a Tampermonkey userscript. See [`element/README.md`](element/README.md) for
-install and uninstall steps.
+shjim-jade colours to Element Web, the Matrix chat app. It works as a small
+local Brave extension or as a Tampermonkey userscript. See
+[`element/README.md`](element/README.md) for install and uninstall steps.
 
 ## Licence
 
