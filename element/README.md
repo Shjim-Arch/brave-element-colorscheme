@@ -69,6 +69,13 @@ Element screenshot).*
 - `check.py` — checks the files for mistakes
 - `NOTES.md` — technical details and testing notes
 
+## Before you install
+
+Only install this theme from this repository, and check the files first. The
+extension is CSS-only with no scripts or network access, but a modified copy
+could hide parts of the Element UI or add remote assets. This theme is provided
+as-is, with no warranty — see [LICENSE](../LICENSE). Use it at your own risk.
+
 ## Install
 
 Use either option. The extension is the recommended one because it works

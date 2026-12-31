@@ -68,6 +68,14 @@ Everything the manifest paints passes WCAG contrast (`check.py`):
 python3 check.py
 ```
 
+## Before you install
+
+Only install this theme from this repository, and check the files first. The
+manifest and stylesheets here are colours and CSS with no scripts or network
+access, but a modified copy could change what you see on a page or add remote
+assets. This project is provided as-is, with no warranty — see
+[LICENSE](LICENSE). Use it at your own risk.
+
 ## Install
 
 The theme lives in this folder. Install it into the live profile at
