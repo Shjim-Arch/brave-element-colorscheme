@@ -1046,6 +1046,46 @@ body.cpd-theme-light .mx_Untrusted {
   color: #993f39 !important;
 }
 
+/* Light jade uses dark ink on bright jade primary controls, so dark solid
+   surfaces (tooltip, badges, counters) need light ink instead of that token. */
+body.cpd-theme-light [class*="_tooltip_"] {
+  color: #f2f6f0 !important;
+}
+body.cpd-theme-light [class*="_tooltip_"] [class*="_caption_"] {
+  color: #d9e4d6 !important;
+}
+body.cpd-theme-light [class*="_badge_"][data-kind="on-solid"] {
+  color: #f2f6f0 !important;
+}
+body.cpd-theme-light [class*="_badge_"][data-kind="on-solid"] svg {
+  color: #f2f6f0 !important;
+}
+body.cpd-theme-light [class*="_unread-counter_"] {
+  color: #f2f6f0 !important;
+}
+body.cpd-theme-light [class*="_pill_13mxw_"] {
+  color: #f2f6f0 !important;
+}
+body.cpd-theme-light [class*="_notificationBadge_"] {
+  color: #f2f6f0 !important;
+}
+body.cpd-theme-light [class*="_notificationBadge_"] [class*="_count_"] {
+  color: #f2f6f0 !important;
+}
+body.cpd-theme-light [class*="_jumpToBottomBadge_"],
+body.cpd-theme-light .mx_JumpToBottomButton_badge {
+  color: #f2f6f0 !important;
+}
+body.cpd-theme-light [class*="_content_16f2y_"] [class*="_description_16f2y_"] {
+  color: #1f2d23 !important;
+}
+body.cpd-theme-light [class*="_content_16f2y_"] [class*="_button_16f2y_"] {
+  color: #0b0b0b !important;
+}
+body.cpd-theme-light .mx_PollOption_checked .mx_StyledRadioButton_checked input[type="radio"]:checked + div div svg {
+  color: #f2f6f0 !important;
+}
+
 body.cpd-theme-light .mx_Dialog {
   color: #1b1b1b !important;
 }

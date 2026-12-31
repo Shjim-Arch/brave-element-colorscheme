@@ -19,7 +19,7 @@ OUT = os.path.join(HERE, "shjim-jade.user.js")
 HEADER = """// ==UserScript==
 // @name         shjim-jade for Element
 // @namespace    https://app.element.io/
-// @version      1.1
+// @version      1.2
 // @description  shjim-jade palette for app.element.io (Element Web): dark jade in Element Dark, soft light jade in Element Light. Generated from shjim-jade.css by build.py - edit the CSS, not this file.
 // @match        https://app.element.io/*
 // @run-at       document-start

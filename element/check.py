@@ -168,6 +168,40 @@ TEXT_PAIRS = [
     ("warning text on warning subtle", "--cpd-color-text-warning-primary", "--cpd-color-bg-decorative-5", 4.5),
 ]
 
+# Light jade hardcoded overrides for dark solid surfaces. The global
+# text-on-solid token is dark ink for bright jade controls, so these need
+# explicit light-on-dark (or dark-on-jade) rules.
+LIGHT_SOLID_RULE_COLORS = [
+    ("tooltip", 'body.cpd-theme-light [class*="_tooltip_"]', "#f2f6f0"),
+    ("tooltip caption", 'body.cpd-theme-light [class*="_tooltip_"] [class*="_caption_"]', "#d9e4d6"),
+    ("on-solid badge", 'body.cpd-theme-light [class*="_badge_"][data-kind="on-solid"]', "#f2f6f0"),
+    ("on-solid badge icon", 'body.cpd-theme-light [class*="_badge_"][data-kind="on-solid"] svg', "#f2f6f0"),
+    ("unread counter", 'body.cpd-theme-light [class*="_unread-counter_"]', "#f2f6f0"),
+    ("dark pill", 'body.cpd-theme-light [class*="_pill_13mxw_"]', "#f2f6f0"),
+    ("notification badge", 'body.cpd-theme-light [class*="_notificationBadge_"]', "#f2f6f0"),
+    ("notification badge count", 'body.cpd-theme-light [class*="_notificationBadge_"] [class*="_count_"]', "#f2f6f0"),
+    ("jump-to-bottom badge", 'body.cpd-theme-light [class*="_jumpToBottomBadge_"]', "#f2f6f0"),
+    ("legacy jump-to-bottom badge", "body.cpd-theme-light .mx_JumpToBottomButton_badge", "#f2f6f0"),
+    ("tour popover description", 'body.cpd-theme-light [class*="_content_16f2y_"] [class*="_description_16f2y_"]', "#1f2d23"),
+    ("tour popover button", 'body.cpd-theme-light [class*="_content_16f2y_"] [class*="_button_16f2y_"]', "#0b0b0b"),
+    ("poll checked icon", 'body.cpd-theme-light .mx_PollOption_checked .mx_StyledRadioButton_checked input[type="radio"]:checked + div div svg', "#f2f6f0"),
+]
+
+LIGHT_SOLID_CONTRASTS = [
+    ("tooltip text on tooltip", "#f2f6f0", "#262626", 4.5),
+    ("tooltip caption on tooltip", "#d9e4d6", "#262626", 4.5),
+    ("on-solid badge text", "#f2f6f0", "#454f59", 4.5),
+    ("unread counter text", "#f2f6f0", "#3d6d48", 4.5),
+    ("dark pill text", "#f2f6f0", "#3d6d48", 4.5),
+    ("notification badge text", "#f2f6f0", "#454f59", 4.5),
+    ("jump-to-bottom text", "#f2f6f0", "#454f59", 4.5),
+    ("jump-to-bottom highlight text", "#f2f6f0", "#993f39", 4.5),
+    ("tour popover description", "#1f2d23", "#7fd88f", 4.5),
+    ("tour popover button", "#0b0b0b", "#7fd88f", 4.5),
+    ("poll checked icon", "#f2f6f0", "#1b1b1b", 3.0),
+    ("poll ended icon", "#f2f6f0", "#4a8557", 3.0),
+]
+
 HEX_RE = re.compile(r"#[0-9a-fA-F]{6}\b")
 TOKEN_RE = re.compile(
     r"(--[a-zA-Z0-9-]+)\s*:\s*(#[0-9a-fA-F]{6}|rgba?\([^)]*\))\s*!important\s*;"
@@ -194,6 +228,16 @@ def contrast(a, b):
     la, lb = relative_luminance(a), relative_luminance(b)
     hi, lo = max(la, lb), min(la, lb)
     return (hi + 0.05) / (lo + 0.05)
+
+
+def has_color_rule(css, selector, color):
+    pattern = (
+        re.escape(selector)
+        + r"[^{}]*\{[^}]*(?<![-a-zA-Z])color:\s*"
+        + re.escape(color)
+        + r"\s*!important"
+    )
+    return re.search(pattern, css) is not None
 
 
 def parse_tokens(block):
@@ -340,6 +384,20 @@ def main():
             if ratio < floor:
                 failures += 1
             print(f"  {flag} {name:34s} {ratio:5.2f}:1  (floor {floor})")
+
+    print("\n-- light solid overrides")
+    for name, selector, color in LIGHT_SOLID_RULE_COLORS:
+        if has_color_rule(stripped, selector, color):
+            print(f"  ok   {name:34s} {color}")
+        else:
+            failures += 1
+            print(f"  FAIL {name:34s} missing rule for {selector} with color {color}")
+    for name, fg, bg, floor in LIGHT_SOLID_CONTRASTS:
+        ratio = contrast(fg, bg)
+        flag = "ok  " if ratio >= floor else "FAIL"
+        if ratio < floor:
+            failures += 1
+        print(f"  {flag} {name:34s} {ratio:5.2f}:1  (floor {floor})")
 
     print("\n-- userscript")
     if not os.path.exists(USERJS):
