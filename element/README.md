@@ -110,3 +110,7 @@ python3 check.py
 
 Tested with Brave Origin Nightly 160.1.104.30 on 2026-12-31. See `NOTES.md`
 for how it works under the hood, verification details and known limits.
+
+## Licence
+
+AGPL-3.0-only. See [LICENSE](../LICENSE).

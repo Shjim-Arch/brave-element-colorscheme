@@ -112,10 +112,11 @@ the flags file is the working install path that was tested here.
 
 ## Element Web (app.element.io)
 
-The browser theme cannot recolour web content, so `element/` carries the same
-shjim-jade palette into Element Web as a userstyle, available either as a
-CSS-only MV3 content-script extension (load it with the same
-`--load-extension=` flag) or as a Tampermonkey userscript generated from the
-CSS. It is staged only; see [`element/README.md`](element/README.md) for
-coverage, limits, verification and install/uninstall steps. `element/check.py`
-lints the Element stylesheet tokens and contrast without launching a browser.
+The browser theme cannot recolour web pages, so `element/` brings the same
+shjim-jade colours to Element Web. It works as a small local Brave extension or
+as a Tampermonkey userscript. See [`element/README.md`](element/README.md) for
+install and uninstall steps.
+
+## Licence
+
+AGPL-3.0-only. See [LICENSE](LICENSE).
