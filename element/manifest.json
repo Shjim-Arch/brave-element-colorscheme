@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "shjim-jade for Element",
-  "version": "1.0",
-  "description": "shjim-jade palette for app.element.io (Element Web): jade #7fd88f on #1b1b1b, injected as a content stylesheet.",
+  "version": "1.1",
+  "description": "shjim-jade palette for app.element.io (Element Web): follows Element's Light/Dark theme setting with soft light jade or dark jade, injected as a content stylesheet.",
   "content_scripts": [
     {
       "matches": ["https://app.element.io/*"],

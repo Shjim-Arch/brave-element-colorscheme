@@ -114,10 +114,13 @@ the flags file is the working install path that was tested here.
 
 The browser theme cannot recolour web pages, so `element/` brings the same
 shjim-jade colours to Element Web, the Matrix chat app. It works as a small
-local Brave extension or as a Tampermonkey userscript. See
-[`element/README.md`](element/README.md) for install and uninstall steps, and
-the Element [preview](element/preview.png) and
-[chat mockup](element/chat-mockup.png) for a look at the colours.
+local Brave extension or as a Tampermonkey userscript, and follows Element's
+own Light/Dark setting: Element Dark gets dark jade, Element Light gets soft
+light jade. See [`element/README.md`](element/README.md) for install and
+uninstall steps, and the Element previews
+([dark](element/preview.png), [light](element/preview-light.png)) and
+chat mockups ([dark](element/chat-mockup.png),
+[light](element/chat-mockup-light.png)) for a look at the colours.
 
 ## Licence
 

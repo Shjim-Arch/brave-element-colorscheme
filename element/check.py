@@ -5,10 +5,12 @@ Checks, in order:
 
 1. manifest.json is a content-script-only MV3 extension scoped to
    https://app.element.io/* (no permissions, no host permissions, no JS);
-2. shjim-jade.css has balanced braces and every palette colour is present;
-3. the core Compound/custom-theme tokens resolve to the intended palette hexes
-   (a typo or missing override fails here);
-4. WCAG contrast for every text/background pair the stylesheet paints;
+2. shjim-jade.css has balanced braces, early canvas paint, and dark/light
+   token blocks with the same set of custom properties;
+3. every palette colour is present, and each theme's core Compound/custom
+   tokens resolve to the intended palette hexes;
+4. WCAG contrast for every text/background pair the stylesheet paints, in
+   both dark jade and light jade;
 5. shjim-jade.user.js embeds the current CSS verbatim (re-run build.py after
    editing the CSS).
 
@@ -28,34 +30,81 @@ USERJS = os.path.join(HERE, "shjim-jade.user.js")
 
 MATCH = "https://app.element.io/*"
 
-# Same palette as the other shjim-jade themes. #727399 is only a palette
-# colour carried in the header for completeness; Element has no muted-violet
-# slot.
-PALETTE = {
-    "bg": "#1b1b1b",
-    "fg": "#c2c2c2",
-    "bg_soft": "#262626",
-    "border": "#323232",
-    "selection": "#7fd88f",
-    "on_bright": "#0b0b0b",
-    "dim": "#536e88",
-    "accent": "#7fd88f",
-    "accent_pale": "#9fcef0",
-    "mint": "#b3f4f3",
-    "gold": "#dbba55",
-    "gold_bright": "#fefdbc",
-    "red": "#da4839",
-    "red_bright": "#ff7b6a",
-    "lavender": "#cfcfff",
+# Palette roles per theme. Some roles (selection, red fill, on_bright) are
+# shared, while translucent colours use the palette's opposite ink for the
+# light surfaces.
+PALETTES = {
+    "dark": {
+        "bg": "#1b1b1b",
+        "fg": "#c2c2c2",
+        "bg_soft": "#262626",
+        "border": "#323232",
+        "subtle_primary": "#323232",
+        "bubble_hover": "#323232",
+        "gray100": "#1b1b1b",
+        "gray300": "#262626",
+        "gray400": "#323232",
+        "selection": "#7fd88f",
+        "on_bright": "#0b0b0b",
+        "dim": "#536e88",
+        "accent": "#7fd88f",
+        "accent_pale": "#9fcef0",
+        "mint": "#b3f4f3",
+        "gold": "#dbba55",
+        "gold_bright": "#fefdbc",
+        "red": "#da4839",
+        "red_bright": "#ff7b6a",
+        "red_hover": "#e25b4d",
+        "red900": "#da4839",
+        "critical_subtle": "#3a1d1b",
+        "green_subtle": "#1f2d23",
+        "info_subtle": "#1f2c38",
+        "self_bubble": "#263a2d",
+        "badge_accent_fg": "#b3f4f3",
+        "badge_accent_bg": "#2d4a35",
+        "badge_info_bg": "#2f4d64",
+        "lavender": "#cfcfff",
+    },
+    "light": {
+        "bg": "#f2f6f0",
+        "fg": "#1b1b1b",
+        "bg_soft": "#ffffff",
+        "border": "#cfd9cc",
+        "subtle_primary": "#d9e4d6",
+        "bubble_hover": "#e6ede3",
+        "gray100": "#fbfdfa",
+        "gray300": "#eef4ec",
+        "gray400": "#e0e9dd",
+        "selection": "#7fd88f",
+        "on_bright": "#0b0b0b",
+        "dim": "#6b7a72",
+        "accent": "#3d6d48",
+        "accent_pale": "#3e6280",
+        "mint": "#1f6f6f",
+        "gold": "#7a5a25",
+        "gold_bright": "#4f3d1c",
+        "red": "#da4839",
+        "red_bright": "#993f39",
+        "red_hover": "#e25b4d",
+        "red900": "#993f39",
+        "critical_subtle": "#ffe0dc",
+        "green_subtle": "#d6f5db",
+        "info_subtle": "#d7e9f8",
+        "self_bubble": "#d6f5db",
+        "badge_accent_fg": "#1f2d23",
+        "badge_accent_bg": "#c4f2cc",
+        "badge_info_bg": "#d7e9f8",
+        "lavender": "#4f4f99",
+    },
 }
 
-# Token -> palette role it must equal. These are the tokens actually used to
-# paint the app; derived ramp steps are allowed to be mixed tones.
+# Token -> palette role it must equal. Tokens actually used to paint the app;
+# derived ramp steps are allowed to be mixed tones.
 EXPECTED_TOKENS = {
     "--cpd-color-bg-canvas-default": "bg",
-    "--cpd-color-gray-100": "bg",
-    "--cpd-color-gray-300": "bg_soft",
-    "--cpd-color-gray-400": "border",
+    "--cpd-color-gray-100": "gray100",
+    "--cpd-color-gray-300": "gray300",
+    "--cpd-color-gray-400": "gray400",
     "--cpd-color-gray-1400": "fg",
     "--cpd-color-green-900": "accent",
     "--cpd-color-text-primary": "fg",
@@ -64,22 +113,24 @@ EXPECTED_TOKENS = {
     "--cpd-color-text-critical-primary": "red_bright",
     "--cpd-color-text-warning-primary": "gold",
     "--cpd-color-text-on-solid-primary": "on_bright",
-    "--cpd-color-text-badge-accent": "mint",
+    "--cpd-color-text-badge-accent": "badge_accent_fg",
     "--cpd-color-text-disabled": "dim",
-    "--cpd-color-bg-subtle-primary": "border",
+    "--cpd-color-bg-subtle-primary": "subtle_primary",
     "--cpd-color-bg-subtle-secondary": "bg_soft",
     "--cpd-color-bg-action-primary-rest": "selection",
     "--cpd-color-bg-critical-primary": "red",
-    "--cpd-color-bg-critical-hovered": "#e25b4d",
-    "--cpd-color-bg-critical-subtle": "#3a1d1b",
-    "--cpd-color-bg-success-subtle": "#1f2d23",
-    "--cpd-color-bg-info-subtle": "#1f2c38",
+    "--cpd-color-bg-critical-hovered": "red_hover",
+    "--cpd-color-bg-critical-subtle": "critical_subtle",
+    "--cpd-color-bg-success-subtle": "green_subtle",
+    "--cpd-color-bg-info-subtle": "info_subtle",
     "--cpd-color-text-decorative-4": "lavender",
-    "--cpd-color-bg-accent-subtle": "#1f2d23",
+    "--cpd-color-bg-accent-subtle": "green_subtle",
+    "--cpd-color-bg-badge-accent": "badge_accent_bg",
+    "--cpd-color-bg-badge-info": "badge_info_bg",
     "--cpd-color-border-accent-primary": "accent",
     "--cpd-color-border-focused": "accent",
     "--cpd-color-border-critical-primary": "red",
-    "--cpd-color-red-900": "red",
+    "--cpd-color-red-900": "red900",
     "--cpd-color-red-1100": "red_bright",
     "--cpd-color-orange-900": "gold",
     "--cpd-color-yellow-900": "gold",
@@ -91,9 +142,9 @@ EXPECTED_TOKENS = {
     "--roomlist-separator-color": "border",
     "--accent-color": "accent",
     "--secondary-content": "fg",
-    "--eventbubble-self-bg": "#263a2d",
+    "--eventbubble-self-bg": "self_bubble",
     "--eventbubble-others-bg": "bg_soft",
-    "--eventbubble-bg-hover": "border",
+    "--eventbubble-bg-hover": "bubble_hover",
 }
 
 # Text pairs the stylesheet paints. Values come from the CSS declarations;
@@ -121,6 +172,11 @@ HEX_RE = re.compile(r"#[0-9a-fA-F]{6}\b")
 TOKEN_RE = re.compile(
     r"(--[a-zA-Z0-9-]+)\s*:\s*(#[0-9a-fA-F]{6}|rgba?\([^)]*\))\s*!important\s*;"
 )
+DARK_BLOCK_RE = re.compile(
+    r'body\.cpd-theme-dark,\s*\[class\*="cpd-theme"\]:not\(\.cpd-theme-light\)\s*\{(.*?)\n\}',
+    re.S,
+)
+LIGHT_BLOCK_RE = re.compile(r"(?:^|\n)body\.cpd-theme-light\s*\{(.*?)\n\}", re.S)
 
 
 def relative_luminance(hex_color):
@@ -138,6 +194,17 @@ def contrast(a, b):
     la, lb = relative_luminance(a), relative_luminance(b)
     hi, lo = max(la, lb), min(la, lb)
     return (hi + 0.05) / (lo + 0.05)
+
+
+def parse_tokens(block):
+    tokens = {}
+    conflicts = []
+    for name, value in TOKEN_RE.findall(block):
+        value = value.lower() if value.startswith("#") else value
+        if name in tokens and tokens[name] != value:
+            conflicts.append((name, tokens[name], value))
+        tokens[name] = value
+    return tokens, conflicts
 
 
 def main():
@@ -194,53 +261,85 @@ def main():
         failures += 1
         print("  FAIL missing early html/body background paint")
     else:
-        print("  ok - early html/body #1b1b1b canvas paint")
-
-    tokens = {}
-    duplicate_conflicts = []
-    for name, value in TOKEN_RE.findall(stripped):
-        value = value.lower() if value.startswith("#") else value
-        if name in tokens and tokens[name] != value:
-            duplicate_conflicts.append((name, tokens[name], value))
-        tokens[name] = value
-    if duplicate_conflicts:
+        print("  ok - early html/body dark canvas paint")
+    if re.search(r"html:has\(body\.cpd-theme-light\)[^{]*\{[^}]*background-color", stripped) is None:
         failures += 1
-        for name, old, new in duplicate_conflicts:
-            print(f"  FAIL conflicting duplicate {name}: {old} vs {new}")
+        print("  FAIL missing light canvas paint")
     else:
-        print("  ok - no conflicting token declarations")
+        print("  ok - early light canvas paint")
+
+    theme_matches = {
+        "dark": DARK_BLOCK_RE.search(stripped),
+        "light": LIGHT_BLOCK_RE.search(stripped),
+    }
+    theme_tokens = {}
+    for theme, match in theme_matches.items():
+        if not match:
+            failures += 1
+            print(f"  FAIL missing {theme} token block")
+            continue
+        tokens, conflicts = parse_tokens(match.group(1))
+        theme_tokens[theme] = tokens
+        if conflicts:
+            failures += 1
+            for name, old, new in conflicts:
+                print(f"  FAIL conflicting duplicate {theme} {name}: {old} vs {new}")
+        else:
+            print(f"  ok - {theme} token block has no conflicting duplicates ({len(tokens)} tokens)")
+
+    if len(theme_tokens) == 2 and set(theme_tokens["dark"]) != set(theme_tokens["light"]):
+        failures += 1
+        missing_light = sorted(set(theme_tokens["dark"]) - set(theme_tokens["light"]))
+        extra_light = sorted(set(theme_tokens["light"]) - set(theme_tokens["dark"]))
+        if missing_light:
+            print(f"  FAIL light block missing tokens: {', '.join(missing_light)}")
+        if extra_light:
+            print(f"  FAIL light block has extra tokens: {', '.join(extra_light)}")
+    elif len(theme_tokens) == 2:
+        print("  ok - dark and light token blocks define the same tokens")
 
     print("\n-- palette and tokens")
     used = {h.lower() for h in HEX_RE.findall(stripped)}
-    for role, hex_color in PALETTE.items():
-        if hex_color not in used:
-            failures += 1
-            print(f"  FAIL palette {role} {hex_color} is not used in any declaration")
-    if all(h in used for h in PALETTE.values()):
-        print(f"  ok - all {len(PALETTE)} palette colours appear in the CSS")
+    for theme, palette in PALETTES.items():
+        for role, hex_color in palette.items():
+            if hex_color not in used:
+                failures += 1
+                print(f"  FAIL {theme} palette {role} {hex_color} is not used in any declaration")
+        if all(h in used for h in palette.values()):
+            print(f"  ok - all {len(palette)} {theme} palette colours appear in the CSS")
 
-    for token, want in sorted(EXPECTED_TOKENS.items()):
-        want_hex = PALETTE.get(want, want)
-        got = tokens.get(token)
-        if got != want_hex:
-            failures += 1
-            print(f"  FAIL {token:42s} got {got!r}, want {want_hex}")
-        else:
-            print(f"  ok   {token:42s} {got}")
-
-    print("\n-- contrast")
-    for name, fg_token, bg_token, floor in TEXT_PAIRS:
-        fg = tokens.get(fg_token)
-        bg = tokens.get(bg_token)
-        if not (fg and bg and fg.startswith("#") and bg.startswith("#")):
-            failures += 1
-            print(f"  FAIL {name:34s} missing hex token pair ({fg_token}={fg!r}, {bg_token}={bg!r})")
+    for theme in ("dark", "light"):
+        if theme not in theme_tokens:
             continue
-        ratio = contrast(fg, bg)
-        flag = "ok  " if ratio >= floor else "FAIL"
-        if ratio < floor:
-            failures += 1
-        print(f"  {flag} {name:34s} {ratio:5.2f}:1  (floor {floor})")
+        print(f"\n-- {theme} tokens")
+        palette = PALETTES[theme]
+        tokens = theme_tokens[theme]
+        for token, role in sorted(EXPECTED_TOKENS.items()):
+            want_hex = palette[role]
+            got = tokens.get(token)
+            if got != want_hex:
+                failures += 1
+                print(f"  FAIL {token:42s} got {got!r}, want {want_hex}")
+            else:
+                print(f"  ok   {token:42s} {got}")
+
+    for theme in ("dark", "light"):
+        if theme not in theme_tokens:
+            continue
+        print(f"\n-- {theme} contrast")
+        tokens = theme_tokens[theme]
+        for name, fg_token, bg_token, floor in TEXT_PAIRS:
+            fg = tokens.get(fg_token)
+            bg = tokens.get(bg_token)
+            if not (fg and bg and fg.startswith("#") and bg.startswith("#")):
+                failures += 1
+                print(f"  FAIL {name:34s} missing hex token pair ({fg_token}={fg!r}, {bg_token}={bg!r})")
+                continue
+            ratio = contrast(fg, bg)
+            flag = "ok  " if ratio >= floor else "FAIL"
+            if ratio < floor:
+                failures += 1
+            print(f"  {flag} {name:34s} {ratio:5.2f}:1  (floor {floor})")
 
     print("\n-- userscript")
     if not os.path.exists(USERJS):

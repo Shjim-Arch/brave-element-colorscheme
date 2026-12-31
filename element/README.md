@@ -1,36 +1,64 @@
 # shjim-jade for Element Web (Matrix)
 
-A dark green theme for [Element Web](https://app.element.io), the Matrix chat
-app, that matches the rest of the shjim-jade desktop: charcoal background, soft
-grey text, and jade green buttons and highlights.
+A dark jade and soft light jade theme for [Element Web](https://app.element.io),
+the Matrix chat app, that matches the rest of the shjim-jade desktop. Dark jade
+uses a charcoal background with soft grey text and jade highlights; light jade
+uses a pale sage background with deep jade text and accents.
 
 It only changes colours on `app.element.io`. Layout and behaviour are untouched,
 and images, avatars, room icons and the Element logo keep their original look.
 Nothing is sent anywhere and no account details are stored.
 
-![shjim-jade Element Web preview](preview.png)
+## Choose dark or light
 
-*Signed-out Element Web welcome page with the shjim-jade theme applied.*
+The theme follows Element's own theme setting, so there is no extra switch:
 
-![shjim-jade Element Web chat mockup](chat-mockup.png)
+- **Element Dark** gives you dark jade.
+- **Element Light** gives you soft light jade.
+- **Match system** follows your system's light or dark preference.
 
-*Illustrative chat-view mockup using the shjim-jade palette (not a live
+In Element, open **Settings → Appearance → Theme** and choose **Dark** or
+**Light** (or **Match system**). The signed-out welcome page uses Element Light
+until you sign in.
+
+### Dark jade
+
+![shjim-jade Element Web dark preview](preview.png)
+
+*Signed-out Element Web welcome page with dark jade applied.*
+
+![shjim-jade Element Web dark chat mockup](chat-mockup.png)
+
+*Illustrative chat-view mockup using the dark jade palette (not a live Element
+screenshot).*
+
+### Light jade
+
+![shjim-jade Element Web light preview](preview-light.png)
+
+*Signed-out Element Web welcome page with light jade applied.*
+
+![shjim-jade Element Web light chat mockup](chat-mockup-light.png)
+
+*Illustrative chat-view mockup using the soft light jade palette (not a live
 Element screenshot).*
 
 ## What you get
 
-| Part | Colour |
-|---|---|
-| Page and timeline background | `#1b1b1b` |
-| Cards, panels, popups | `#262626` |
-| Borders and hover fills | `#323232` |
-| Main text | `#c2c2c2` |
-| Links | `#9fcef0` |
-| Buttons and highlights | `#7fd88f` with dark `#0b0b0b` text |
-| Warnings | `#dbba55` |
-| Errors | `#ff7b6a` |
-
-Element's Light and Dark settings are both overridden, so it always stays jade.
+| Part | Dark jade | Light jade |
+|---|---|---|
+| Page and timeline background | `#1b1b1b` | `#f2f6f0` |
+| Room list sidebar | `#1b1b1b` | `#e6ede3` |
+| Cards, panels, popups | `#262626` | `#ffffff` |
+| Borders and hover fills | `#323232` | `#cfd9cc` |
+| Main text | `#c2c2c2` | `#1b1b1b` |
+| Muted text | `#8e98a4` | `#454f59` |
+| Links | `#9fcef0` | `#3e6280` |
+| Buttons and highlights | `#7fd88f` with `#0b0b0b` text | `#7fd88f` with `#0b0b0b` text |
+| Warnings | `#dbba55` | `#7a5a25` |
+| Errors | `#ff7b6a` | `#993f39` |
+| Your message bubble | `#263a2d` | `#d6f5db` |
+| Other message bubble | `#262626` | `#ffffff` |
 
 ## Files
 
@@ -76,7 +104,9 @@ Brave needs one full restart after this.
    ```
 
 3. Quit Brave completely and open it again. Visit
-   <https://app.element.io> — it should now be jade.
+   <https://app.element.io> — it should now be jade. Pick Dark or Light in
+   Element's **Settings → Appearance → Theme** to switch between dark jade and
+   light jade.
 
 ### Option 2: Tampermonkey
 
@@ -85,7 +115,8 @@ No Brave restart needed.
 1. Open the Tampermonkey dashboard and click **+** to create a new script.
 2. Replace everything in the editor with the contents of `shjim-jade.user.js`
    and save.
-3. Reload your `app.element.io` tab.
+3. Reload your `app.element.io` tab. Use Element's own Appearance → Theme
+   setting to choose dark jade or light jade.
 
 ## Changing the colours
 

@@ -1,10 +1,10 @@
 /* shjim-jade for Element Web (app.element.io)
  *
- * Palette: shjim-jade (kitty/rofi/tmux/qutebrowser). Derived tones are
- * palette colours mixed toward #1b1b1b or #c2c2c2 - no new hues.
+ * Palette: shjim-jade (kitty/rofi/tmux/qutebrowser). Derived tones stay in
+ * the same palette hues.
  *
- * Overrides Element Compound tokens for both theme classes, custom-theme
- * variables, and hardcoded dark-theme colours. Load via manifest.json
+ * Overrides Element Compound tokens for both theme classes: Element Dark gets
+ * dark jade, Element Light gets soft light jade. Load via manifest.json
  * (content-script extension) or shjim-jade.user.js (Tampermonkey); edit this
  * file, then run build.py.
  */
@@ -17,11 +17,11 @@ body {
   scrollbar-color: #323232 #1b1b1b;
 }
 
+/* dark jade (Element Dark theme) */
 html,
 body,
 body.cpd-theme-dark,
-body.cpd-theme-light,
-[class*="cpd-theme"] {
+[class*="cpd-theme"]:not(.cpd-theme-light) {
   /* neutral ramp */
   --cpd-color-theme-bg: #1b1b1b !important;
   --cpd-color-gray-100: #1b1b1b !important;
@@ -723,4 +723,655 @@ body {
 }
 .hljs-deletion {
   background-color: #3a1d1b !important;
+}
+
+body.cpd-theme-light {
+  /* neutral ramp */
+  --cpd-color-theme-bg: #f2f6f0 !important;
+  --cpd-color-gray-100: #fbfdfa !important;
+  --cpd-color-gray-200: #f6faf4 !important;
+  --cpd-color-gray-300: #eef4ec !important;
+  --cpd-color-gray-400: #e0e9dd !important;
+  --cpd-color-gray-500: #cfd9cc !important;
+  --cpd-color-gray-600: #b9c6b5 !important;
+  --cpd-color-gray-700: #9aaba1 !important;
+  --cpd-color-gray-800: #77877e !important;
+  --cpd-color-gray-900: #5b6962 !important;
+  --cpd-color-gray-1000: #4b5852 !important;
+  --cpd-color-gray-1100: #3f4a45 !important;
+  --cpd-color-gray-1200: #333c38 !important;
+  --cpd-color-gray-1300: #262d2a !important;
+  --cpd-color-gray-1400: #1b1b1b !important;
+
+  /* accent ramp */
+  --cpd-color-green-100: #e6f9e9 !important;
+  --cpd-color-green-200: #d6f5db !important;
+  --cpd-color-green-300: #c4f2cc !important;
+  --cpd-color-green-400: #a8eeb4 !important;
+  --cpd-color-green-500: #93e3a1 !important;
+  --cpd-color-green-600: #7fd88f !important;
+  --cpd-color-green-700: #5fa56f !important;
+  --cpd-color-green-800: #4a8557 !important;
+  --cpd-color-green-900: #3d6d48 !important;
+  --cpd-color-green-1000: #355a3e !important;
+  --cpd-color-green-1100: #2d4a35 !important;
+  --cpd-color-green-1200: #263a2d !important;
+  --cpd-color-green-1300: #1f2d23 !important;
+  --cpd-color-green-1400: #1b251e !important;
+
+  /* red ramp */
+  --cpd-color-red-100: #ffe0dc !important;
+  --cpd-color-red-200: #ffc4bc !important;
+  --cpd-color-red-300: #ff9d90 !important;
+  --cpd-color-red-400: #ff7b6a !important;
+  --cpd-color-red-500: #e25b4d !important;
+  --cpd-color-red-600: #da4839 !important;
+  --cpd-color-red-700: #c94a40 !important;
+  --cpd-color-red-800: #b8463d !important;
+  --cpd-color-red-900: #993f39 !important;
+  --cpd-color-red-1000: #7a3531 !important;
+  --cpd-color-red-1100: #993f39 !important;
+  --cpd-color-red-1200: #4a2220 !important;
+  --cpd-color-red-1300: #3a1d1b !important;
+  --cpd-color-red-1400: #2a1817 !important;
+
+  /* warning ramp */
+  --cpd-color-orange-100: #fdf7df !important;
+  --cpd-color-orange-200: #faefc8 !important;
+  --cpd-color-orange-300: #f6e3a4 !important;
+  --cpd-color-orange-400: #eed481 !important;
+  --cpd-color-orange-500: #e4c76a !important;
+  --cpd-color-orange-600: #dbba55 !important;
+  --cpd-color-orange-700: #b38a38 !important;
+  --cpd-color-orange-800: #93702d !important;
+  --cpd-color-orange-900: #7a5a25 !important;
+  --cpd-color-orange-1000: #644b20 !important;
+  --cpd-color-orange-1100: #4f3d1c !important;
+  --cpd-color-orange-1200: #40331a !important;
+  --cpd-color-orange-1300: #332b18 !important;
+  --cpd-color-orange-1400: #2a2416 !important;
+
+  --cpd-color-yellow-100: #fdf7df !important;
+  --cpd-color-yellow-200: #faefc8 !important;
+  --cpd-color-yellow-300: #f6e3a4 !important;
+  --cpd-color-yellow-400: #eed481 !important;
+  --cpd-color-yellow-500: #e4c76a !important;
+  --cpd-color-yellow-600: #dbba55 !important;
+  --cpd-color-yellow-700: #b38a38 !important;
+  --cpd-color-yellow-800: #93702d !important;
+  --cpd-color-yellow-900: #7a5a25 !important;
+  --cpd-color-yellow-1000: #644b20 !important;
+  --cpd-color-yellow-1100: #4f3d1c !important;
+  --cpd-color-yellow-1200: #40331a !important;
+  --cpd-color-yellow-1300: #332b18 !important;
+  --cpd-color-yellow-1400: #2a2416 !important;
+
+  /* blue ramp */
+  --cpd-color-blue-100: #e8f3fb !important;
+  --cpd-color-blue-200: #d7e9f8 !important;
+  --cpd-color-blue-300: #c3e0f6 !important;
+  --cpd-color-blue-400: #b0d8f4 !important;
+  --cpd-color-blue-500: #9fcef0 !important;
+  --cpd-color-blue-600: #6e92ad !important;
+  --cpd-color-blue-700: #536e88 !important;
+  --cpd-color-blue-800: #4c7696 !important;
+  --cpd-color-blue-900: #3e6280 !important;
+  --cpd-color-blue-1000: #2f4d64 !important;
+  --cpd-color-blue-1100: #3e6280 !important;
+  --cpd-color-blue-1200: #273b4c !important;
+  --cpd-color-blue-1300: #1f2c38 !important;
+  --cpd-color-blue-1400: #1b2229 !important;
+
+  /* alpha overlays */
+  --cpd-color-alpha-gray-100: rgba(27, 27, 27, .02) !important;
+  --cpd-color-alpha-gray-200: rgba(27, 27, 27, .04) !important;
+  --cpd-color-alpha-gray-300: rgba(27, 27, 27, .06) !important;
+  --cpd-color-alpha-gray-400: rgba(27, 27, 27, .10) !important;
+  --cpd-color-alpha-gray-500: rgba(27, 27, 27, .15) !important;
+  --cpd-color-alpha-gray-600: rgba(27, 27, 27, .20) !important;
+  --cpd-color-alpha-gray-700: rgba(27, 27, 27, .27) !important;
+  --cpd-color-alpha-gray-800: rgba(27, 27, 27, .41) !important;
+  --cpd-color-alpha-gray-900: rgba(27, 27, 27, .54) !important;
+  --cpd-color-alpha-gray-1000: rgba(27, 27, 27, .61) !important;
+  --cpd-color-alpha-gray-1100: rgba(27, 27, 27, .68) !important;
+  --cpd-color-alpha-gray-1200: rgba(27, 27, 27, .79) !important;
+  --cpd-color-alpha-gray-1300: rgba(27, 27, 27, .89) !important;
+  --cpd-color-alpha-gray-1400: rgba(27, 27, 27, .95) !important;
+
+  --cpd-color-alpha-green-100: rgba(127, 216, 143, .08) !important;
+  --cpd-color-alpha-green-200: rgba(127, 216, 143, .10) !important;
+  --cpd-color-alpha-green-300: rgba(127, 216, 143, .16) !important;
+  --cpd-color-alpha-green-400: rgba(127, 216, 143, .20) !important;
+  --cpd-color-alpha-green-500: rgba(127, 216, 143, .24) !important;
+  --cpd-color-alpha-green-600: rgba(127, 216, 143, .32) !important;
+  --cpd-color-alpha-green-700: rgba(127, 216, 143, .42) !important;
+  --cpd-color-alpha-green-800: rgba(127, 216, 143, .52) !important;
+  --cpd-color-alpha-green-900: rgba(127, 216, 143, .65) !important;
+  --cpd-color-alpha-green-1000: rgba(127, 216, 143, .72) !important;
+  --cpd-color-alpha-green-1100: rgba(127, 216, 143, .80) !important;
+  --cpd-color-alpha-green-1200: rgba(127, 216, 143, .86) !important;
+  --cpd-color-alpha-green-1300: rgba(127, 216, 143, .93) !important;
+  --cpd-color-alpha-green-1400: rgba(127, 216, 143, .97) !important;
+
+  /* text */
+  --cpd-color-text-primary: #1b1b1b !important;
+  --cpd-color-text-secondary: #454f59 !important;
+  --cpd-color-text-disabled: #6b7a72 !important;
+  --cpd-color-text-action-primary: #1b1b1b !important;
+  --cpd-color-text-action-accent: #3d6d48 !important;
+  --cpd-color-text-action-success: #3d6d48 !important;
+  --cpd-color-text-link-external: #3e6280 !important;
+  --cpd-color-text-critical-primary: #993f39 !important;
+  --cpd-color-text-success-primary: #3d6d48 !important;
+  --cpd-color-text-info-primary: #2f4d64 !important;
+  --cpd-color-text-on-solid-primary: #0b0b0b !important;
+  --cpd-color-text-badge-accent: #1f2d23 !important;
+  --cpd-color-text-badge-info: #2f4d64 !important;
+  --cpd-color-text-warning-primary: #7a5a25 !important;
+  --cpd-color-text-decorative-1: #3d6d48 !important;
+  --cpd-color-text-decorative-2: #1f6f6f !important;
+  --cpd-color-text-decorative-3: #993f39 !important;
+  --cpd-color-text-decorative-4: #4f4f99 !important;
+  --cpd-color-text-decorative-5: #7a5a25 !important;
+  --cpd-color-text-decorative-6: #2f4d64 !important;
+
+  /* backgrounds */
+  --cpd-color-bg-subtle-primary: #d9e4d6 !important;
+  --cpd-color-bg-subtle-secondary: #ffffff !important;
+  --cpd-color-bg-subtle-tertiary: #f2f6f0 !important;
+  --cpd-color-bg-canvas-default: #f2f6f0 !important;
+  --cpd-color-bg-canvas-disabled: #e6ede3 !important;
+  --cpd-color-bg-action-primary-rest: #7fd88f !important;
+  --cpd-color-bg-action-primary-hovered: #93e3a1 !important;
+  --cpd-color-bg-action-primary-pressed: #6cc47f !important;
+  --cpd-color-bg-action-primary-disabled: #c1cebe !important;
+  --cpd-color-bg-action-secondary-rest: #f2f6f0 !important;
+  --cpd-color-bg-action-secondary-hovered: rgba(27, 27, 27, .04) !important;
+  --cpd-color-bg-action-secondary-pressed: rgba(27, 27, 27, .06) !important;
+  --cpd-color-bg-action-tertiary-rest: #f2f6f0 !important;
+  --cpd-color-bg-action-tertiary-hovered: #e6ede3 !important;
+  --cpd-color-bg-action-tertiary-selected: #d9e4d6 !important;
+  --cpd-color-bg-critical-primary: #da4839 !important;
+  --cpd-color-bg-critical-hovered: #e25b4d !important;
+  --cpd-color-bg-critical-subtle: #ffe0dc !important;
+  --cpd-color-bg-critical-subtle-hovered: #ffc4bc !important;
+  --cpd-color-bg-success-subtle: #d6f5db !important;
+  --cpd-color-bg-success-rest: #7fd88f !important;
+  --cpd-color-bg-success-hovered: #93e3a1 !important;
+  --cpd-color-bg-success-pressed: #6cc47f !important;
+  --cpd-color-bg-info-subtle: #d7e9f8 !important;
+  --cpd-color-bg-decorative-1: #d6f5db !important;
+  --cpd-color-bg-decorative-2: #c8f0ef !important;
+  --cpd-color-bg-decorative-3: #ffe0dc !important;
+  --cpd-color-bg-decorative-4: #e7e7ff !important;
+  --cpd-color-bg-decorative-5: #faefc8 !important;
+  --cpd-color-bg-decorative-6: #d7e9f8 !important;
+  --cpd-color-bg-accent-rest: #7fd88f !important;
+  --cpd-color-bg-accent-hovered: #93e3a1 !important;
+  --cpd-color-bg-accent-pressed: #6cc47f !important;
+  --cpd-color-bg-accent-selected: rgba(127, 216, 143, .20) !important;
+  --cpd-color-bg-accent-subtle: #d6f5db !important;
+  --cpd-color-bg-badge-accent: #c4f2cc !important;
+  --cpd-color-bg-badge-info: #d7e9f8 !important;
+  --cpd-color-bg-badge-default: #ffffff !important;
+  --cpd-color-bg-badge-primary: #454f59 !important;
+  --cpd-color-bg-badge-secondary: #e6ede3 !important;
+  --cpd-color-bg-badge-critical: #ffe0dc !important;
+
+  /* borders */
+  --cpd-color-border-disabled: #d9e4d6 !important;
+  --cpd-color-border-focused: #3d6d48 !important;
+  --cpd-color-border-interactive-primary: #536e88 !important;
+  --cpd-color-border-interactive-secondary: #a8b5ae !important;
+  --cpd-color-border-interactive-hovered: #1b1b1b !important;
+  --cpd-color-border-interactive-pressed: #1b1b1b !important;
+  --cpd-color-border-critical-primary: #da4839 !important;
+  --cpd-color-border-critical-hovered: #993f39 !important;
+  --cpd-color-border-critical-subtle: #ff9d90 !important;
+  --cpd-color-border-success-subtle: #a8eeb4 !important;
+  --cpd-color-border-success-primary: #3d6d48 !important;
+  --cpd-color-border-info-subtle: #6e92ad !important;
+  --cpd-color-border-accent-subtle: #a8eeb4 !important;
+  --cpd-color-border-accent-primary: #3d6d48 !important;
+
+  /* icons */
+  --cpd-color-icon-primary: #1b1b1b !important;
+  --cpd-color-icon-secondary: #454f59 !important;
+  --cpd-color-icon-tertiary: #536e88 !important;
+  --cpd-color-icon-quaternary: #6b7a72 !important;
+  --cpd-color-icon-disabled: #8e98a4 !important;
+  --cpd-color-icon-accent-tertiary: #4a8557 !important;
+  --cpd-color-icon-accent-primary: #3d6d48 !important;
+  --cpd-color-icon-critical-primary: #993f39 !important;
+  --cpd-color-icon-success-primary: #3d6d48 !important;
+  --cpd-color-icon-info-primary: #2f4d64 !important;
+  --cpd-color-icon-on-solid-primary: #0b0b0b !important;
+  --cpd-color-icon-warning-primary: #7a5a25 !important;
+
+  /* separators and gradients */
+  --cpd-color-separator-primary: #cfd9cc !important;
+  --cpd-color-separator-secondary: #e6ede3 !important;
+  --cpd-color-gradient-info-stop1: #d7e9f8 !important;
+  --cpd-color-gradient-info-stop2: #f2f6f0 !important;
+  --cpd-color-gradient-critical-stop1: #ffe0dc !important;
+  --cpd-color-gradient-critical-stop2: #f2f6f0 !important;
+
+  /* Element custom-theme variables */
+  --timeline-background-color: #f2f6f0 !important;
+  --timeline-background-color-50pct: rgba(242, 246, 240, .5) !important;
+  --timeline-highlights-color: #ffffff !important;
+  --timeline-text-color: #1b1b1b !important;
+  --timeline-text-color-50pct: rgba(27, 27, 27, .5) !important;
+  --timeline-text-secondary-color: #454f59 !important;
+  --roomlist-background-color: #e6ede3 !important;
+  --roomlist-highlights-color: #ffffff !important;
+  --roomlist-separator-color: #cfd9cc !important;
+  --sidebar-color: #e6ede3 !important;
+  --sidebar-color-50pct: rgba(230, 237, 227, .5) !important;
+  --system: #ffffff !important;
+  --panels: #ffffff !important;
+  --links: #3e6280 !important;
+  --alert: #993f39 !important;
+  --accent-color: #3d6d48 !important;
+  --focus-bg-color: #d9e4d6 !important;
+  --menu-selected-color: #d9e4d6 !important;
+  --primary-content: #1b1b1b !important;
+  --secondary-content: #1b1b1b !important;
+  --tertiary-content: #454f59 !important;
+  --quaternary-content: #536e88 !important;
+  --quinary-content: #536e88 !important;
+  --other-user-pill-bg-color: #7fd88f !important;
+  --facepile-background: #e6ede3 !important;
+  --eventbubble-self-bg: #d6f5db !important;
+  --eventbubble-others-bg: #ffffff !important;
+  --eventbubble-bg-hover: #e6ede3 !important;
+}
+
+
+/* light jade hardcoded overrides (Element Light theme) */
+html:has(body.cpd-theme-light),
+body.cpd-theme-light {
+  color-scheme: light !important;
+  background-color: #f2f6f0 !important;
+}
+body.cpd-theme-light {
+  color: #1b1b1b !important;
+  scrollbar-color: #cfd9cc #f2f6f0 !important;
+}
+body.cpd-theme-light #mx_theme_accentColor {
+  color: #3d6d48 !important;
+}
+body.cpd-theme-light #mx_theme_secondaryAccentColor {
+  color: #454f59 !important;
+}
+body.cpd-theme-light .mx_EventTile {
+  --event-tile-state-highlight-background: #faefc8 !important;
+  --event-tile-state-hover-background: #ffffff !important;
+  --event-tile-state-selected-background: #d9e4d6 !important;
+  --event-tile-bubble-hover-background: #e6ede3 !important;
+  --event-tile-bubble-other-background: #ffffff !important;
+  --event-tile-bubble-self-background: #d6f5db !important;
+}
+body.cpd-theme-light :focus-visible {
+  outline-color: #3d6d48 !important;
+}
+body.cpd-theme-light::-webkit-scrollbar-thumb,
+body.cpd-theme-light ::-webkit-scrollbar-thumb {
+  background-color: #cfd9cc !important;
+}
+body.cpd-theme-light::-webkit-scrollbar-thumb:hover,
+body.cpd-theme-light ::-webkit-scrollbar-thumb:hover {
+  background-color: #6b7a72 !important;
+}
+body.cpd-theme-light .text-primary {
+  color: #1b1b1b !important;
+}
+body.cpd-theme-light .text-secondary,
+body.cpd-theme-light .text-muted {
+  color: #454f59 !important;
+}
+body.cpd-theme-light .text-success,
+body.cpd-theme-light .mx_Verified {
+  color: #3d6d48 !important;
+}
+body.cpd-theme-light .text-error,
+body.cpd-theme-light .error {
+  color: #993f39 !important;
+}
+body.cpd-theme-light .text-warning,
+body.cpd-theme-light .warning {
+  color: #7a5a25 !important;
+}
+body.cpd-theme-light .mx_Untrusted {
+  color: #993f39 !important;
+}
+
+body.cpd-theme-light .mx_Dialog {
+  color: #1b1b1b !important;
+}
+body.cpd-theme-light .mx_Dialog_background {
+  background-color: rgba(27, 27, 27, .35) !important;
+}
+body.cpd-theme-light .mx_Dialog .markdown-body code,
+body.cpd-theme-light .mx_Dialog .markdown-body pre {
+  background-color: #e6ede3 !important;
+}
+body.cpd-theme-light .mx_Dialog .mx_textinput,
+body.cpd-theme-light .mx_Dialog input[type="search"],
+body.cpd-theme-light .mx_Dialog input[type="text"],
+body.cpd-theme-light .mx_Dialog input[type="email"],
+body.cpd-theme-light .mx_Dialog input[type="password"],
+body.cpd-theme-light .mx_SetEmailDialog_email_input {
+  border-color: #cfd9cc !important;
+  color: #1b1b1b !important;
+}
+
+body.cpd-theme-light .mx_AuthPage {
+  background-color: #f2f6f0 !important;
+}
+body.cpd-theme-light .mx_AuthPage_modal {
+  background-color: #ffffff !important;
+}
+body.cpd-theme-light .mx_AuthPage_modal.mx_AuthPage_modal_withBlur .mx_AuthPage_modalContent {
+  background-color: rgba(242, 246, 240, .65) !important;
+}
+body.cpd-theme-light .mx_AuthFooter a:hover,
+body.cpd-theme-light .mx_AuthFooter a:link,
+body.cpd-theme-light .mx_AuthFooter a:visited {
+  color: #1b1b1b !important;
+}
+body.cpd-theme-light .mx_AuthFooter {
+  background: linear-gradient(transparent, rgba(242, 246, 240, .82)) !important;
+}
+body.cpd-theme-light .mx_Login_error.mx_Login_serverErrorNonFatal {
+  color: #7a5a25 !important;
+}
+body.cpd-theme-light .mx_AnalyticsLearnMoreDialog .mx_AnalyticsLearnMore_bullets li svg {
+  color: #3d6d48 !important;
+}
+body.cpd-theme-light .mx_NonUrgentToastContainer .mx_NonUrgentToastContainer_toast,
+body.cpd-theme-light .mx_LegacyCallView .mx_LegacyCallView_toast {
+  background-color: #ffffff !important;
+  color: #1b1b1b !important;
+}
+body.cpd-theme-light .mx_HomePage_default h2 {
+  color: #454f59 !important;
+}
+body.cpd-theme-light .mx_HomePage_default .mx_HomePage_default_buttons .mx_AccessibleButton svg {
+  color: #3d6d48 !important;
+}
+
+body.cpd-theme-light .mx_SpaceRoomView_landing .mx_SpaceHierarchy_list li.mx_SpaceHierarchy_roomTileWrapper .mx_SpaceHierarchy_roomTile:focus-within,
+body.cpd-theme-light .mx_SpaceRoomView_landing .mx_SpaceHierarchy_list li.mx_SpaceHierarchy_roomTileWrapper .mx_SpaceHierarchy_roomTile:hover,
+body.cpd-theme-light .mx_ForwardDialog > .mx_ForwardList .mx_ForwardList_results .mx_ForwardList_entry.mx_ForwardList_entry_active,
+body.cpd-theme-light .mx_ForwardDialog > .mx_ForwardList .mx_ForwardList_results .mx_ForwardList_entry:hover {
+  background-color: rgba(230, 237, 227, .82) !important;
+}
+body.cpd-theme-light .mx_SpaceRoomView_landing .mx_SpaceHierarchy_roomTile:before,
+body.cpd-theme-light .mx_SpaceRoomView_landing .mx_SpaceHierarchy_subspace_children:before {
+  background-color: rgba(230, 237, 227, .82) !important;
+}
+body.cpd-theme-light .mx_Dropdown_menu {
+  background-color: #ffffff !important;
+  border-color: #cfd9cc !important;
+}
+body.cpd-theme-light .mx_Dropdown_menu .mx_Dropdown_option_highlight,
+body.cpd-theme-light .mx_ContextualMenu_wrapper.mx_GenericDropdownMenu_wrapper .mx_GenericDropdownMenu_Option.mx_GenericDropdownMenu_Option--item:hover,
+body.cpd-theme-light .mx_Autocomplete_Completion.selected,
+body.cpd-theme-light .mx_Autocomplete_Completion:hover,
+body.cpd-theme-light .mx_ReadReceiptGroup_popup .mx_AutoHideScrollbar .mx_ReadReceiptGroup_person:hover {
+  background-color: #e6ede3 !important;
+}
+body.cpd-theme-light .mx_MessageComposer_input pre,
+body.cpd-theme-light .mx_SettingsFlag_microcopy code,
+body.cpd-theme-light .mx_SettingsFlag_microcopy pre {
+  background-color: #e6ede3 !important;
+}
+body.cpd-theme-light .mx_SyntaxHighlight {
+  color: #1b1b1b !important;
+}
+body.cpd-theme-light .mx_ImageView_button_close {
+  background-color: #ffffff !important;
+}
+
+body.cpd-theme-light .mx_DecoratedRoomAvatar .mx_DecoratedRoomAvatar_icon_offline:before,
+body.cpd-theme-light .mx_ExtraTile .mx_DecoratedRoomAvatar_icon_offline:before {
+  background-color: #6b7a72 !important;
+}
+body.cpd-theme-light .mx_DecoratedRoomAvatar .mx_DecoratedRoomAvatar_icon_away:before,
+body.cpd-theme-light .mx_ExtraTile .mx_DecoratedRoomAvatar_icon_away:before {
+  background-color: #93702d !important;
+}
+body.cpd-theme-light .mx_MessageEditHistoryDialog_edits .mx_EditHistoryMessage_deletion {
+  background-color: #ffe0dc !important;
+  color: #993f39 !important;
+}
+body.cpd-theme-light .mx_MessageEditHistoryDialog_edits .mx_EditHistoryMessage_insertion {
+  background-color: #d6f5db !important;
+  color: #3d6d48 !important;
+}
+
+body.cpd-theme-light .markdown-body {
+  color: #1b1b1b !important;
+}
+body.cpd-theme-light .markdown-body a {
+  color: #3e6280 !important;
+}
+body.cpd-theme-light .markdown-body h1,
+body.cpd-theme-light .markdown-body h2,
+body.cpd-theme-light .markdown-body h3,
+body.cpd-theme-light .markdown-body h4,
+body.cpd-theme-light .markdown-body h5,
+body.cpd-theme-light .markdown-body h6 {
+  color: #1b1b1b !important;
+  border-bottom-color: #cfd9cc !important;
+}
+body.cpd-theme-light .markdown-body h6 {
+  color: #454f59 !important;
+}
+body.cpd-theme-light .markdown-body hr {
+  background-color: #cfd9cc !important;
+}
+body.cpd-theme-light .markdown-body blockquote {
+  border-left-color: #536e88 !important;
+  color: #454f59 !important;
+}
+body.cpd-theme-light .markdown-body table tr {
+  background-color: #f2f6f0 !important;
+  border-top-color: #cfd9cc !important;
+}
+body.cpd-theme-light .markdown-body table tr:nth-child(2n) {
+  background-color: #e6ede3 !important;
+}
+body.cpd-theme-light .markdown-body table td,
+body.cpd-theme-light .markdown-body table th {
+  border-color: #cfd9cc !important;
+}
+body.cpd-theme-light .markdown-body code,
+body.cpd-theme-light .markdown-body tt {
+  background-color: rgba(27, 27, 27, .08) !important;
+}
+body.cpd-theme-light .markdown-body .highlight pre,
+body.cpd-theme-light .markdown-body pre {
+  background-color: #e6ede3 !important;
+  color: #1b1b1b !important;
+}
+body.cpd-theme-light .markdown-body kbd {
+  background-color: #ffffff !important;
+  border-color: #cfd9cc !important;
+  color: #1b1b1b !important;
+}
+body.cpd-theme-light .markdown-body mark {
+  background-color: #faefc8 !important;
+  color: #4f3d1c !important;
+}
+body.cpd-theme-light .markdown-body .absent {
+  color: #993f39 !important;
+}
+body.cpd-theme-light .markdown-body .footnotes {
+  border-top-color: #cfd9cc !important;
+  color: #454f59 !important;
+}
+body.cpd-theme-light .markdown-body .footnotes li:target {
+  color: #1b1b1b !important;
+}
+body.cpd-theme-light .markdown-body .pl-c,
+body.cpd-theme-light .markdown-body .pl-ba {
+  color: #536e88 !important;
+}
+body.cpd-theme-light .markdown-body .pl-c1,
+body.cpd-theme-light .markdown-body .pl-s .pl-v {
+  color: #7a5a25 !important;
+}
+body.cpd-theme-light .markdown-body .pl-e,
+body.cpd-theme-light .markdown-body .pl-en,
+body.cpd-theme-light .markdown-body .pl-mdr {
+  color: #1f6f6f !important;
+}
+body.cpd-theme-light .markdown-body .pl-ent,
+body.cpd-theme-light .markdown-body .pl-sr .pl-cce {
+  color: #3d6d48 !important;
+}
+body.cpd-theme-light .markdown-body .pl-k {
+  color: #4f4f99 !important;
+}
+body.cpd-theme-light .markdown-body .pl-pds,
+body.cpd-theme-light .markdown-body .pl-s,
+body.cpd-theme-light .markdown-body .pl-s .pl-pse .pl-s1,
+body.cpd-theme-light .markdown-body .pl-sr,
+body.cpd-theme-light .markdown-body .pl-sr .pl-sre,
+body.cpd-theme-light .markdown-body .pl-sr .pl-sra,
+body.cpd-theme-light .markdown-body .pl-corl {
+  color: #3d6d48 !important;
+}
+body.cpd-theme-light .markdown-body .pl-smw,
+body.cpd-theme-light .markdown-body .pl-v {
+  color: #536e88 !important;
+}
+body.cpd-theme-light .markdown-body .pl-bu {
+  color: #993f39 !important;
+}
+body.cpd-theme-light .markdown-body .pl-ml {
+  color: #7a5a25 !important;
+}
+body.cpd-theme-light .markdown-body .pl-mh,
+body.cpd-theme-light .markdown-body .pl-mh .pl-en,
+body.cpd-theme-light .markdown-body .pl-ms {
+  color: #3e6280 !important;
+}
+body.cpd-theme-light .markdown-body .pl-mi,
+body.cpd-theme-light .markdown-body .pl-mb {
+  color: #1b1b1b !important;
+}
+body.cpd-theme-light .markdown-body .pl-sg {
+  color: #b9c6b5 !important;
+}
+body.cpd-theme-light .markdown-body .pl-md {
+  background-color: #ffe0dc !important;
+  color: #993f39 !important;
+}
+body.cpd-theme-light .markdown-body .pl-mi1 {
+  background-color: #d6f5db !important;
+  color: #3d6d48 !important;
+}
+body.cpd-theme-light .markdown-body .pl-mc {
+  background-color: #faefc8 !important;
+  color: #4f3d1c !important;
+}
+body.cpd-theme-light .markdown-body .pl-mi2 {
+  background-color: #c3e0f6 !important;
+  color: #2f4d64 !important;
+}
+body.cpd-theme-light .markdown-body .markdown-alert {
+  border-left-color: #536e88 !important;
+}
+body.cpd-theme-light .markdown-body .markdown-alert.markdown-alert-note {
+  border-left-color: #3e6280 !important;
+}
+body.cpd-theme-light .markdown-body .markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: #3e6280 !important;
+}
+body.cpd-theme-light .markdown-body .markdown-alert.markdown-alert-important {
+  border-left-color: #4f4f99 !important;
+}
+body.cpd-theme-light .markdown-body .markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: #4f4f99 !important;
+}
+body.cpd-theme-light .markdown-body .markdown-alert.markdown-alert-warning {
+  border-left-color: #7a5a25 !important;
+}
+body.cpd-theme-light .markdown-body .markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: #7a5a25 !important;
+}
+body.cpd-theme-light .markdown-body .markdown-alert.markdown-alert-tip {
+  border-left-color: #3d6d48 !important;
+}
+body.cpd-theme-light .markdown-body .markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: #3d6d48 !important;
+}
+body.cpd-theme-light .markdown-body .markdown-alert.markdown-alert-caution {
+  border-left-color: #993f39 !important;
+}
+body.cpd-theme-light .markdown-body .markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: #993f39 !important;
+}
+
+body.cpd-theme-light .hljs {
+  background-color: #e6ede3 !important;
+  color: #1b1b1b !important;
+}
+body.cpd-theme-light .hljs-comment,
+body.cpd-theme-light .hljs-quote {
+  color: #536e88 !important;
+}
+body.cpd-theme-light .hljs-doctag,
+body.cpd-theme-light .hljs-formula,
+body.cpd-theme-light .hljs-keyword {
+  color: #4f4f99 !important;
+}
+body.cpd-theme-light .hljs-deletion,
+body.cpd-theme-light .hljs-name,
+body.cpd-theme-light .hljs-section,
+body.cpd-theme-light .hljs-selector-tag,
+body.cpd-theme-light .hljs-subst {
+  color: #993f39 !important;
+}
+body.cpd-theme-light .hljs-literal {
+  color: #1f6f6f !important;
+}
+body.cpd-theme-light .hljs-addition,
+body.cpd-theme-light .hljs-attribute,
+body.cpd-theme-light .hljs-meta .hljs-string,
+body.cpd-theme-light .hljs-regexp,
+body.cpd-theme-light .hljs-string {
+  color: #3d6d48 !important;
+}
+body.cpd-theme-light .hljs-attr,
+body.cpd-theme-light .hljs-number,
+body.cpd-theme-light .hljs-selector-attr,
+body.cpd-theme-light .hljs-selector-class,
+body.cpd-theme-light .hljs-selector-pseudo,
+body.cpd-theme-light .hljs-template-variable,
+body.cpd-theme-light .hljs-type,
+body.cpd-theme-light .hljs-variable {
+  color: #7a5a25 !important;
+}
+body.cpd-theme-light .hljs-bullet,
+body.cpd-theme-light .hljs-link,
+body.cpd-theme-light .hljs-meta,
+body.cpd-theme-light .hljs-selector-id,
+body.cpd-theme-light .hljs-symbol,
+body.cpd-theme-light .hljs-title {
+  color: #3e6280 !important;
+}
+body.cpd-theme-light .hljs-built_in,
+body.cpd-theme-light .hljs-class .hljs-title,
+body.cpd-theme-light .hljs-title.class_ {
+  color: #4f3d1c !important;
+}
+body.cpd-theme-light .hljs-addition {
+  background-color: #d6f5db !important;
+}
+body.cpd-theme-light .hljs-deletion {
+  background-color: #ffe0dc !important;
 }
