@@ -732,6 +732,13 @@ body {
   background-color: #3a1d1b !important;
 }
 
+/* Dark tooltips are light (--cpd-color-alpha-gray-1400 over the dark canvas),
+   so their secondary caption cannot use the dark theme's light text-secondary
+   token; use a muted slate that stays readable on the light tooltip. */
+[class*="_tooltip_"] [class*="_caption_"] {
+  color: #3a424a !important;
+}
+
 body.cpd-theme-light {
   /* neutral ramp */
   --cpd-color-theme-bg: #f2f6f0 !important;

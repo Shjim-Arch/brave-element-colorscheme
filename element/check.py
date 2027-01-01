@@ -407,6 +407,18 @@ def main():
             failures += 1
         print(f"  {flag} {name:34s} {ratio:5.2f}:1  (floor {floor})")
 
+    print("\n-- dark tooltip caption")
+    if has_color_rule(stripped, '[class*="_tooltip_"] [class*="_caption_"]', "#3a424a"):
+        print("  ok   caption on light tooltip           #3a424a")
+    else:
+        failures += 1
+        print("  FAIL missing dark tooltip caption override")
+    ratio = contrast("#3a424a", "#b9b9b9")  # alpha-gray-1400 .95 over #1b1b1b
+    flag = "ok  " if ratio >= 4.5 else "FAIL"
+    if ratio < 4.5:
+        failures += 1
+    print(f"  {flag} caption on light tooltip           {ratio:5.2f}:1  (floor 4.5)")
+
     print("\n-- userscript")
     if not os.path.exists(USERJS):
         failures += 1
